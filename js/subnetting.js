@@ -55,7 +55,7 @@ const Subredes = (() => {
 })();
 if(typeof module!=="undefined") module.exports=Subredes;
 
-if(typeof document!=="undefined") (() => {
+if(typeof document!=="undefined") AtlasSession.run(() => {
   const {esc,ic,record,errors,move}=Aprender, {integer,subnet,plan,make}=Subredes;
   const host=$("#learning"),levels=["Básico","Intermedio","Avanzado"];
   const errorId=new URLSearchParams(location.search).get("error");
@@ -114,7 +114,7 @@ if(typeof document!=="undefined") (() => {
     $("#design").oninput=()=>{box.replaceChildren();hint.hidden=true;};
     calculate();
   }
-  function exercise(){
+  function exercise(resume=null){
     const t=task || make(mode,level);task=t;
     const single=mode==="ip",id=idOf(t);
     const n=single?subnet(integer(t.address),t.p):plan(t.cidr,t.needs);
@@ -141,6 +141,13 @@ if(typeof document!=="undefined") (() => {
         <a class="link" href="examenes.html#errores">${ic("flag",16)} Banco de errores</a>
         <small>Al comprobar, los campos vacíos cuentan como errores.</small></aside></div>
         <div id="solution"></div>`;
+    const name=single?"subred":"vlsm",form=$("#solve");
+    const values=()=>fields.map(([k])=>$("#net-"+k).value);
+    const saveDraft=done=>{
+      if(AtlasSession.signed())set(name,{exercise:t,values:values(),done});
+    };
+    if(resume?.values)fields.forEach(([k],i)=>{$("#net-"+k).value=resume.values[i]??"";});
+    form.oninput=()=>saveDraft(false);
     function next(){
       task=null;
       history.replaceState(null,"",location.pathname+"#"+mode);
@@ -148,8 +155,8 @@ if(typeof document!=="undefined") (() => {
     }
     $("#level").onchange=ev=>{level=Number(ev.target.value);next();};
     $("#another").onclick=next;
-    $("#solve").onsubmit=ev=>{
-      ev.preventDefault();let count=0;
+    function grade(restoring=false){
+      let count=0;
       fields.forEach(([k,label,want])=>{
         const el=$("#net-"+k),out=$("#check-"+k);
         const given=el.value.trim();
@@ -160,7 +167,8 @@ if(typeof document!=="undefined") (() => {
         out.className=ok?"ok-a":"wrong-a";
       });
       const ok=count===fields.length;
-      record([{id,ok,details:{kind:single?"Subnetting":"VLSM",exercise:t,prompt:prompt(t),answer}}]);
+      if(!restoring)saveDraft(true);
+      if(!restoring)record([{id,ok,details:{kind:single?"Subnetting":"VLSM",exercise:t,prompt:prompt(t),answer}}]);
       $("#controls").remove();
       const g=$("#grade");g.hidden=false;
       g.innerHTML=`<div class="note-a ${ok?"":"warning-a"}">${ic(ok?"done":"flag",22)}<p><b>${count} de ${fields.length} campos correctos.</b> ${ok?assisted?"Ejercicio resuelto en tu banco de errores.":"Bien hecho. Puedes continuar con otro ejercicio.":"El ejercicio se guardó en el banco de errores y en el repaso de hoy."}</p></div>
@@ -169,10 +177,25 @@ if(typeof document!=="undefined") (() => {
       $("#same-net").onclick=()=>{exercise();move();};
       $("#next-net").onclick=next;
       $("#solve").onsubmit=e=>e.preventDefault();
-      g.scrollIntoView({block:"nearest"});
+      if(!restoring)g.scrollIntoView({block:"nearest"});
     };
+    form.onsubmit=e=>{e.preventDefault();grade();};
+    if(resume?.done)grade(true);
+    else if(!resume && !original)saveDraft(false);
   }
-  const draw=()=>mode==="plan"?planner():exercise();
+  function draw(){
+    if(mode==="plan"){planner();return;}
+    const row=AtlasSession.signed()&&!task?get(mode==="ip"?"subred":"vlsm",null):null;
+    if(row?.exercise?.mode===mode){
+      task=row.exercise;level=task.level;exercise(row);
+    }else exercise();
+  }
+  document.addEventListener("atlas:cambio",e=>{
+    if(mode==="plan" || original || !e.detail.includes(mode==="ip"?"subred":"vlsm"))return;
+    const active=document.activeElement,focused=active?.closest("#solve") && active.tagName==="INPUT";
+    if(focused){active.addEventListener("blur",()=>{task=null;draw();},{once:true});return;}
+    task=null;draw();
+  });
   window.addEventListener("hashchange",()=>{
     const next=location.hash.slice(1);
     if(!next && original){mode=original.mode;level=original.level;task=original;draw();return;}
@@ -180,4 +203,4 @@ if(typeof document!=="undefined") (() => {
     mode=Object.hasOwn(modes,next)?next:"ip";task=null;draw();
   });
   draw();
-})();
+});

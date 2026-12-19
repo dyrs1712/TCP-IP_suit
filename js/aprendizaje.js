@@ -126,6 +126,12 @@ const Aprender = (() => {
       set("favoritos-glosario",[...fav]);paintStar();
       document.dispatchEvent(new Event("glosario"));
     };
+    const changeTerm=e=>{
+      if(e.detail.includes("favoritos-glosario"))paintStar();
+      if(e.detail.includes("agenda"))planButton($("#plan-term"),"t:"+id);
+    };
+    document.addEventListener("atlas:cambio",changeTerm);
+    popup.addEventListener("close",()=>document.removeEventListener("atlas:cambio",changeTerm),{once:true});
     popup.showModal();
     popup.scrollTop=0;
   }

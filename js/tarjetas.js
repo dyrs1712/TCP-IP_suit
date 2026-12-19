@@ -1,4 +1,6 @@
 "use strict";
+AtlasSession.run(()=>{
+"use strict";
 
 const part = $("#filter-part"), chapter = $("#filter-chapter");
 let deck = [], index = 0, flipped = false;
@@ -51,4 +53,7 @@ document.addEventListener("keydown",ev => {
   if (ev.key === "ArrowLeft") $("#previous").click();
   if (ev.key === "ArrowRight") $("#next").click();
   if (ev.key === " " && !ev.target.matches("button,a")) {ev.preventDefault(); $("#reveal").click();}
+});
+
+document.addEventListener("atlas:cambio",e=>{if(e.detail.includes("agenda"))show();});
 });

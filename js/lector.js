@@ -1,4 +1,6 @@
 "use strict";
+AtlasSession.run(()=>{
+"use strict";
 // Lectura, secciones y progreso personal.
 const progress = $("#position");
 const readingArea = $("#principal");
@@ -40,7 +42,7 @@ function onRead() {
     indexLinks.forEach(a => a.removeAttribute("aria-current"));
     active = where;
     indexLinks[where].setAttribute("aria-current","location");
-    if (!document.hidden) set("ultima",{key,id:where ? sections[where].id : ""});
+    if (!document.hidden && !location.hash.startsWith("#mis-notas")) set("ultima",{key,id:where ? sections[where].id : ""});
   }
   waiting=false;
 }
@@ -63,12 +65,23 @@ function resizeReader(n) {
   schedule();
 }
 resizeReader(size);
+document.addEventListener("atlas:cambio",e=>{if(e.detail.includes("tamano"))resizeReader(get("tamano",2));});
 $("#smaller").addEventListener("click",() => {resizeReader(size-1); set("tamano",size);});
 $("#larger").addEventListener("click",() => {resizeReader(size+1); set("tamano",size);});
 
 function remember(input, name, check=false) {
   const prop = check ? "checked" : "value";
-  input[prop]=get(name,check ? false : "");
+  input.setAttribute("autocomplete","off");
+  const reloadField=()=>{
+    const v=get(name,check?false:"");
+    if(input[prop]!==v)input[prop]=v;
+  };
+  reloadField();
+  document.addEventListener("atlas:cambio",event=>{
+    if(!event.detail.includes(name))return;
+    if(check||document.activeElement!==input)reloadField();
+    else input.addEventListener("blur",reloadField,{once:true});
+  });
   input.addEventListener(check ? "change" : "input", () => set(name, input[prop]));
 }
 remember($("#note"), "nota:" + key);
@@ -141,3 +154,4 @@ function initGallery() {
   viewer.addEventListener("close", () => large.removeAttribute("src"));
 }
 if ($(".viewer")) initGallery();
+});

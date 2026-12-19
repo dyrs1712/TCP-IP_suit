@@ -331,3 +331,50 @@ html.dark{--error-a:#ffabb4;--warning-a:#39232d}
  .study-menu,.bridge,.gloss-hint,.card-plus{display:none}
  .inline-term{text-decoration:none}
 }
+
+/* Cuenta y acceso con Google */
+.atlas-account{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:39px;min-height:39px;padding:8px 13px;border-radius:10px;font-size:.88rem;font-weight:700;border:1px solid var(--line);color:var(--accent);white-space:nowrap}
+.atlas-account:hover,.atlas-account.linked{background:var(--tint);border-color:var(--highlight)}
+.atlas-account.issue{border-color:var(--error-a);color:var(--error-a)}
+#auth-modal{width:min(434px,calc(100vw - 30px));padding:32px;max-height:90dvh;overflow:auto}
+#auth-modal .close-account{position:absolute;top:14px;right:14px}
+#auth-modal .auth-symbol{display:grid;place-items:center;border-radius:14px;height:50px;width:50px;margin-bottom:19px;background:var(--tint);color:var(--accent)}
+#auth-modal .auth-symbol svg{height:27px;width:27px}
+#auth-modal h2{margin:6px 0 14px;font-size:1.83rem}
+#auth-modal p{color:var(--secondary);font-size:.949rem;line-height:1.62}
+#auth-modal #auth-error{background:var(--warning-a);color:var(--error-a);padding:13px;border-radius:10px;font-size:.86rem;overflow-wrap:anywhere;margin-top:16px}
+#auth-email{margin-bottom:15px;color:var(--accent);font-weight:bold;font-size:.94rem;overflow-wrap:anywhere}
+#auth-modal .btn{width:100%;margin-top:21px}
+#auth-modal .btn+.btn:not([hidden]){margin-top:16px}
+#auth-modal #auth-login{background:#fff;color:#1f1f1f;font-weight:500;border:1px solid #747775;border-radius:24px;min-height:45px}
+#auth-modal #auth-login:hover{background:#f3f6fc}
+#auth-loading{padding:24px 0 0;color:var(--secondary);font-size:.92rem}
+#auth-loading:not([hidden])+#principal{opacity:.44;pointer-events:none}
+.auth-waiting{display:flex;align-items:center;gap:12px}
+.auth-waiting span{width:17px;height:17px;border:2px solid var(--line);border-top-color:var(--highlight);border-radius:50%;animation:atlas-entry .85s linear infinite}
+@keyframes atlas-entry{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.auth-waiting span{animation:none}}
+@media(min-width:926px){
+ .navbar{gap:clamp(18px,2.7vw,35px)}
+ .navbar .tools{gap:10px}
+ .navbar .search-open{width:clamp(195px,18vw,252px)}
+}
+@media(min-width:761px) and (max-width:1190px){
+ .atlas-account{padding:7px}
+ .atlas-account span{display:none}
+ .navbar .tools{gap:4px}
+ .navbar .search-open kbd{display:none}
+}
+@media(min-width:761px) and (max-width:1040px){
+ .navbar .search-open{width:38px;min-width:38px;padding:0;justify-content:center;border-color:transparent;background:none}
+ .navbar .search-open span{display:none}
+}
+@media(min-width:761px) and (max-width:840px){
+ .navbar{gap:10px}.navbar .tools{gap:0}.navbar .navlinks{gap:11px}
+ .navbar .brand{font-size:1.15rem}
+ .navbar .navlinks>a,.navbar .study-menu summary{font-size:.798rem}
+}
+@media(max-width:760px){.navbar .tools{gap:4px;margin-right:0}.atlas-account{padding:7px 10px}}
+@media(max-width:419px){.atlas-account{padding:7px}.atlas-account span{display:none}#auth-modal{padding:24px}}
+@media(max-width:348px){.navbar .tools{gap:0}.navbar .brand{font-size:1.14rem}.navbar .ico,.navbar .atlas-account{min-width:34px}}
+@media print{.atlas-account,#auth-loading,#auth-modal{display:none}}

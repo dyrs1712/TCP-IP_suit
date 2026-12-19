@@ -1,4 +1,6 @@
 "use strict";
+AtlasSession.run(()=>{
+"use strict";
 (() => {
   const {questions,errors,ic,esc,scopeOptions,matches,move,record,shuffle}=Aprender;
   const host=$("#learning"),query=new URLSearchParams(location.search);
@@ -194,8 +196,12 @@
     }
     setup();
   }
+  document.addEventListener("atlas:cambio",e=>{
+    if(e.detail.some(k=>["examen","fallos","resultados"].includes(k)))render();
+  });
   window.addEventListener("hashchange",()=>{render();move();});
-  window.addEventListener("storage",e=>{if(e.key===prefix+"examen")render();});
+  window.addEventListener("storage",e=>{if(AtlasSession.isLocal()&&e.key===prefix+"examen")render();});
   window.addEventListener("pageshow",e=>{if(e.persisted)render();});
   render();
 })();
+});

@@ -1,4 +1,6 @@
 "use strict";
+AtlasSession.run(()=>{
+"use strict";
 (() => {
   const {ic,esc,day,date,agenda,saveAgenda,add,errors,shuffle,matches,scopeOptions,questions,terms,move}=Aprender;
   const host=$("#learning");
@@ -136,6 +138,12 @@
     $("#repeat").onclick=()=>rate(false);
     $("#remember").onclick=()=>rate(true);
   }
+  document.addEventListener("atlas:cambio",e=>{
+    if(!e.detail.some(k=>k==="agenda"||k==="fallos"))return;
+    if(!$(".session-a"))dashboard();
+    else if(!agenda()[queue[0]] || agenda()[queue[0]].due>day())study();
+  });
   window.addEventListener("pageshow",e=>{if(e.persisted)dashboard();});
   dashboard();
 })();
+});

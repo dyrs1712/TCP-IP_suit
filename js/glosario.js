@@ -1,4 +1,6 @@
 "use strict";
+AtlasSession.run(()=>{
+"use strict";
 (() => {
   const {ic,esc,terms,showTerm,scopeOptions,matches}=Aprender, host=$("#learning");
   const all=[...terms.values()].sort((a,b)=>a.title.localeCompare(b.title,"es"));
@@ -33,7 +35,9 @@
   $("#clear-lex").onclick=()=>{onlyFav=false;search.value=letter=part.value="";render();search.focus();};
   $("#term-popup").addEventListener("close",render);
   window.addEventListener("storage",render);
+  document.addEventListener("atlas:cambio",e=>{if(e.detail.includes("favoritos-glosario"))render();});
   render();
   const term=new URLSearchParams(location.search).get("termino");
   if(term)showTerm(term);
 })();
+});

@@ -1,4 +1,6 @@
 "use strict";
+AtlasSession.run(()=>{
+"use strict";
 
 function updateHome() {
   const done = chapters.filter(d => get("hecho:" + d.key, false));
@@ -71,3 +73,4 @@ function overview() {
 if ($("#fold")) overview();
 if ($("#start")) {updateHome(); document.addEventListener("actualizar",updateHome);}
 if ($(".saved-list")) {updateSaved(); document.addEventListener("actualizar",updateSaved);}
+});
