@@ -22,7 +22,7 @@ function updateComplete() {
 }
 doneButton?.addEventListener("click", () => {
   const done = !get("hecho:" + key, false);
-  if (set("hecho:" + key,done)) notify(done ? "Capítulo completado" : "Capítulo pendiente");
+  if (set("hecho:" + key,done)){if(done)Actividad.evento("cap-"+key,"lectura");notify(done ? "Capítulo completado" : "Capítulo pendiente");}
   updateComplete();
 });
 updateComplete();
@@ -82,7 +82,7 @@ function remember(input, name, check=false) {
     if(check||document.activeElement!==input)reloadField();
     else input.addEventListener("blur",reloadField,{once:true});
   });
-  input.addEventListener(check ? "change" : "input", () => set(name, input[prop]));
+  input.addEventListener(check ? "change" : "input", () => {if(set(name,input[prop]) && input[prop])Actividad.evento("nota-"+key,"apunte");});
 }
 remember($("#note"), "nota:" + key);
 for (const field of $$("[data-task]")) remember(field,"tarea:"+key+":"+field.dataset.task,true);

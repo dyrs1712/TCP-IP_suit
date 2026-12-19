@@ -36,7 +36,7 @@ if (source && source.part === Number(part.value)) chapter.value = source.key;
 startDeck();
 part.addEventListener("change", () => {optionsForPart(); startDeck();});
 chapter.addEventListener("change",startDeck);
-$("#reveal").addEventListener("click",() => { flipped = !flipped; show(); });
+$("#reveal").addEventListener("click",() => { flipped = !flipped; if(flipped)Actividad.evento("tarjeta-"+TARJETAS.indexOf(deck[index]),"repaso"); show(); });
 $("#next").addEventListener("click", () => {index++; flipped=false; show();});
 $("#previous").addEventListener("click", () => {index--; flipped=false; show();});
 $("#shuffle").addEventListener("click", () => {

@@ -54,6 +54,7 @@ const Aprender = (() => {
   }
   // El banco se corrige con un intento real. La autoevaluación solo mueve la fecha.
   function record(attempts) {
+    Actividad.intento(attempts);
     const bank=errors(),a=agenda(),now=Date.now();
     for(const {id,ok,details={}} of attempts){
       const old=bank[id];

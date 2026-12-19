@@ -27,7 +27,7 @@ AtlasSession.run(()=>{
       return {name:"Examen · "+doc.label,q:q.q,a:q.options[0]+"\n\n"+q.why,url:route(doc),link:"Ver lectura"};
     }
     const n=bank[id];
-    if(n)return {name:n.kind,q:n.prompt,a:n.answer,url:"subnetting.html?error="+encodeURIComponent(id),link:"Resolver de nuevo"};
+    if(n)return {name:n.kind,q:n.prompt,a:n.answer,url:Actividad.ruta(id),link:"Resolver de nuevo"};
   }
   function listing(){
     const bank=errors(),today=day();
@@ -61,7 +61,7 @@ AtlasSession.run(()=>{
     </form>
     <section class="box pane-a stack-a compact-a">
       <div class="row-a between-a"><h2>Mi agenda</h2><select aria-label="Filtrar agenda" id="filter-queue"><option value="">Todas las fechas</option><option value="today">Para hoy</option><option value="later">Próximas</option></select></div>
-      <div id="planned"></div><small>Tu agenda y resultados se guardan en este navegador.</small>
+      <div id="planned"></div><small>La agenda se sincroniza cuando usas tu cuenta.</small>
     </section>`;
     if(ready.length)$("#begin").onclick=()=>{queue=ready.map(r=>r.id);total=queue.length;remembered=0;study();move();};
     const from=$("#from"),amount=$("#amount"),form=$("#add-list");
@@ -129,6 +129,7 @@ AtlasSession.run(()=>{
     function rate(ok){
       const a=agenda();
       if(a[id]&&a[id].due<=day()){
+        Actividad.evento("rep-"+id,"repaso");
         if(ok)remembered++;
         a[id]=schedule(s,ok);
         saveAgenda(a);

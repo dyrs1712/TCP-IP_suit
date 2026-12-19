@@ -93,7 +93,7 @@ AtlasSession.run(()=>{
       <div><p id="answered" aria-live="polite"></p><progress class="meter-a" max="${list.length}" value="${count()}"></progress></div>
       <div class="palette-a">${list.map((a,i)=>`<button aria-label="Pregunta ${i+1}" data-jump="${i}" ${i===pos?'aria-current="step"':""} class="${a.choice!==null?"filled":""}">${i+1}</button>`).join("")}</div>
       <button class="btn ghost" id="finish" ${pos===list.length-1?"hidden":""}>Entregar examen</button>
-      <small>Tu avance se guarda en este navegador. ${current.end?"El reloj sigue corriendo si sales de la página.":"Puedes salir y volver a esta página para continuar."}</small>
+      <small>Tu avance se guarda con cada respuesta. ${current.end?"El reloj sigue corriendo si sales de la página.":"Puedes salir y volver a esta página para continuar."}</small>
       <button class="link" id="discard">Descartar intento</button>
     </aside></div>`;
     function tick(){
@@ -133,7 +133,7 @@ AtlasSession.run(()=>{
     t.expired=auto || !!(t.end && Date.now()>=t.end);
     t.elapsed=Math.round(((t.expired?t.end:Date.now())-t.start)/1000);
     record(t.list.map(a=>({id:"q:"+a.qid,ok:a.choice===0,details:{choice:a.choice}})));
-    set("resultados",[t,...tests()].slice(0,20));set("examen",null);
+    set("resultados",[t,...tests()]);set("examen",null);
     go("resultado-"+t.start);
   }
   function explain(q,choice,open=false){
@@ -157,7 +157,7 @@ AtlasSession.run(()=>{
     if(failed.length)$("#retry").onclick=()=>start(shuffle(failed).map(a=>questions.get(a.qid)),"Reintento de errores");
   }
   function historyList(){
-    host.innerHTML=tabs("historial")+`<div class="stack-a compact-a"><p>Se conservan los últimos 20 exámenes en este navegador.</p>${tests().map(t=>`<a class="box row-a history-item" href="#resultado-${t.start}">
+    host.innerHTML=tabs("historial")+`<div class="stack-a compact-a"><p>Resultados ordenados del más reciente al más antiguo.</p>${tests().map(t=>`<a class="box row-a history-item" href="#resultado-${t.start}">
        <b>${percentage(t)}%</b><div><strong>${esc(t.name)}</strong><p>${when(t.start)} · ${resultCount(t)}/${t.list.length} aciertos · ${clock(t.elapsed)}</p></div>${ic("right")}</a>`).join("")||'<div class="box empty-a">Todavía no tienes exámenes terminados. <a href="#nuevo" class="link">Empezar uno</a></div>'}</div>`;
   }
   function errorList(resolved=false){
@@ -174,7 +174,7 @@ AtlasSession.run(()=>{
         return `<article class="box pane-a feedback-a"><div class="row-a between-a"><span class="tag">${esc(q?label(q.code):e.kind)} · ${e.misses} ${e.misses===1?"fallo":"fallos"}</span><small>${when(e.last)}</small></div>
           <h3>${esc(q?q.q:e.prompt)}</h3>
           ${q?explain(q,e.choice):`<details class="rationale"><summary>${ic("down",16)} Ver solución</summary><p>${esc(e.answer)}</p></details>`}
-          ${q?`<button class="link" data-redo="${q.id}">${ic("reset",15)} Volver a intentar</button>`:`<a class="link" href="subnetting.html?error=${encodeURIComponent(e.id)}">${ic("calc",16)} Resolver de nuevo</a>`}</article>`;
+          ${q?`<button class="link" data-redo="${q.id}">${ic("reset",15)} Volver a intentar</button>`:`<a class="link" href="${Actividad.ruta(e.id)}">${ic("calc",16)} Resolver de nuevo</a>`}</article>`;
       }).join("")||`<div class="box empty-a">${resolved?"Aquí verás los errores que corrijas.":"No tienes errores pendientes."} <a class="link" href="#nuevo">Hacer un examen</a></div>`}</div>`;
     $("#only-open").onclick=()=>errorList(false);
     $("#only-done").onclick=()=>errorList(true);
