@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<servicios>
+  <servicio nombre="DNS"><puerto>53</puerto></servicio>
+  <servicio nombre="HTTPS"><puerto>443</puerto></servicio>
+</servicios>

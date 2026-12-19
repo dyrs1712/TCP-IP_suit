@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d213d">
+  <title>Repaso 4 · Glosario y caso de aplicaciones · Atlas TCP/IP</title>
+  <meta name="description" content="Guía de TCP/IP en español. Consultar puertos y resolver diez preguntas sobre una jornada de red.">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/atlas.svg">
+  <link rel="preload" href="../assets/fonts/Inter_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/lectura.css">
+  
+  <link rel="stylesheet" href="../css/aprendizaje.css">
+  <script src="../js/tema.js"></script>
+  <script defer src="../js/catalogo.js"></script><script defer src="../js/base.js"></script><script defer src="../js/banco.js"></script><script defer src="../js/aprendizaje.js"></script><script defer src="../js/lector.js"></script>
+</head>
+<body data-root="../" data-page="practicas" data-key="r4">
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0"><symbol viewBox="0 0 24 24" id="i-book"><path d="M12 6C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2v15"/></symbol><symbol viewBox="0 0 24 24" id="i-stack"><path d="M12 2 1.5 7.5 12 13l10.5-5.5z M2 12l10 5.4L22 12M2 16.5 12 22l10-5.5"/></symbol><symbol viewBox="0 0 24 24" id="i-files"><path d="M9 3h7l4 4v11H9zM15 3v5h5M5 7v14h11"/></symbol><symbol viewBox="0 0 24 24" id="i-image"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM3 17l5-5 4 4 4-5 5 5 M10 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0Z"/></symbol><symbol viewBox="0 0 24 24" id="i-mark"><path d="M6 3h12c.6 0 1 .4 1 1v17l-7-4.7L5 21V4q0-1 1-1Z"/></symbol><symbol viewBox="0 0 24 24" id="i-search"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5"/></symbol><symbol viewBox="0 0 24 24" id="i-moon"><path d="M20.9 14.3A9.3 9.3 0 0 1 9.7 3.1 9.1 9.1 0 1 0 20.9 14.3Z"/></symbol><symbol viewBox="0 0 24 24" id="i-sun"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6 20 4"/></symbol><symbol viewBox="0 0 24 24" id="i-arrow"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol><symbol viewBox="0 0 24 24" id="i-left"><path d="M21 12H4m7-7-7 7 7 7"/></symbol><symbol viewBox="0 0 24 24" id="i-right"><path d="m9 5 7 7-7 7"/></symbol><symbol viewBox="0 0 24 24" id="i-back"><path d="m15 5-7 7 7 7"/></symbol><symbol viewBox="0 0 24 24" id="i-down"><path d="m5 9 7 7 7-7"/></symbol><symbol viewBox="0 0 24 24" id="i-up"><path d="M12 21V4M5 11l7-7 7 7"/></symbol><symbol viewBox="0 0 24 24" id="i-close"><path d="M5 5l14 14M5 19 19 5"/></symbol><symbol viewBox="0 0 24 24" id="i-time"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 6.5V12l3.5 2"/></symbol><symbol viewBox="0 0 24 24" id="i-net"><path d="M9 3h6v5H9zM12 8v5M2 16h6v5H2zM16 16h6v5h-6zM5 16v-3h14v3"/></symbol><symbol viewBox="0 0 24 24" id="i-globe"><path d="M22 12A10 10 0 1 1 2 12a10 10 0 0 1 20 0ZM2 12h20M12 2c5 5 5 15 0 20-5-5-5-15 0-20Z"/></symbol><symbol viewBox="0 0 24 24" id="i-transport"><path d="M3 7h17l-4-4M21 17H4l4 4"/></symbol><symbol viewBox="0 0 24 24" id="i-screen"><path d="M3 4h18v13H3zM8 21h8m-4-4v4M3 8h18"/></symbol><symbol viewBox="0 0 24 24" id="i-shield"><path d="M12 2c-2 2-5 3-9 3 0 8 1 13 9 17 8-4 9-9 9-17-4 0-7-1-9-3ZM8 12l3 3 5-6"/></symbol><symbol viewBox="0 0 24 24" id="i-check"><path d="m4 12 5 5L20 6"/></symbol><symbol viewBox="0 0 24 24" id="i-done"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM8 12l3 3 5-6"/></symbol><symbol viewBox="0 0 24 24" id="i-cap"><path d="M1 9l11-5 11 5-11 5zM5 11v6a12 12 0 0 0 14 0v-6M22 10v7"/></symbol><symbol viewBox="0 0 24 24" id="i-lab"><path d="M9 3h6m-5 0v7l-6 9q-1 2 1 2h14q2 0 1-2l-6-9V3M7 15h10"/></symbol><symbol viewBox="0 0 24 24" id="i-cards"><path d="M3 8h15v12H3zM6 5l13-2q1-.2 1 1l2 12M8 12h5m-5 4h3"/></symbol><symbol viewBox="0 0 24 24" id="i-calc"><path d="M6 2h12q2 0 2 2v16q0 2-2 2H6q-2 0-2-2V4q0-2 2-2ZM8 6h8v3H8zM8 13h.2m3.8 0h.2m3.8 0h.2M8 17h.2m3.8 0h.2m3.8 0h.2"/></symbol><symbol viewBox="0 0 24 24" id="i-table"><path d="M3 4h18v16H3zM3 9h18M3 14.5h18M10 9v11"/></symbol><symbol viewBox="0 0 24 24" id="i-list"><path d="M3 6h.5M8 6h13M3 12h.5M8 12h13M3 18h.5M8 18h13"/></symbol><symbol viewBox="0 0 24 24" id="i-zoom"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM10 7v6M7 10h6m-2 2 8 8"/></symbol><symbol viewBox="0 0 24 24" id="i-minus"><path d="M5 12h14"/></symbol><symbol viewBox="0 0 24 24" id="i-plus"><path d="M5 12h14M12 5v14"/></symbol><symbol viewBox="0 0 24 24" id="i-full"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol><symbol viewBox="0 0 24 24" id="i-copy"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></symbol><symbol viewBox="0 0 24 24" id="i-reset"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></symbol><symbol viewBox="0 0 24 24" id="i-download"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></symbol><symbol viewBox="0 0 24 24" id="i-flip"><path d="M5 10V5h14v5M5 14v5h14v-5M2 12h20m-3-3 3 3-3 3"/></symbol><symbol viewBox="0 0 24 24" id="i-shuffle"><path d="M3 6h3q2 0 4 3m3 6q2 3 4 3h4l-3-3m0 6 3-3M3 18h3q2 0 4-3l4-6q1-3 4-3h3l-3-3m0 6 3-3"/></symbol><symbol viewBox="0 0 24 24" id="i-edit"><path d="M16 4l4 4M4 20l5-1L21 7q1-1 0-2l-2-2q-1-1-2 0L5 15z"/></symbol><symbol viewBox="0 0 24 24" id="i-bookmark-open"><path d="M5 9V3h14v18l-7-5-7 5V9ZM9 9h6m-3-3v6"/></symbol><symbol viewBox="0 0 24 24" id="i-info"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5m0-9v.2"/></symbol><symbol viewBox="0 0 24 24" id="i-eye"><path d="M1 12q11-17 22 0-11 17-22 0ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></symbol><symbol viewBox="0 0 24 24" id="i-trash"><path d="M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3M10 10v7m4-7v7"/></symbol><symbol viewBox="0 0 24 24" id="i-hex"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></symbol><symbol viewBox="0 0 24 24" id="i-folder"><path d="M2 6V4h7l3 3h10v13H2zM2 10h20"/></symbol><symbol viewBox="0 0 24 24" id="i-route"><path d="M8 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM22 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM8 6h9a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h9"/></symbol><symbol viewBox="0 0 24 24" id="i-play"><path d="M6 4q0-1.9 1.8-.8l12 7.5q1.9 1.3 0 2.6l-12 7.5Q6 22 6 20Z"/></symbol><symbol viewBox="0 0 24 24" id="i-pause"><path d="M6 4h4v16H6zM15 4h4v16h-4z"/></symbol><symbol viewBox="0 0 24 24" id="i-scan"><path d="M3 9V4h5M16 4h5v5M3 15v5h5m8 0h5v-5M3 12h18M8 9h8m-8 6h8"/></symbol><symbol viewBox="0 0 24 24" id="i-exam"><path d="M9 5H5v17h14V5h-4M9 3h6v4H9Zm-1 11 3 3 5-6"/></symbol><symbol viewBox="0 0 24 24" id="i-calendar"><path d="M3 5h18v16H3zM7 2v6m10-6v6M3 10h18M8 15l3 3 5-5"/></symbol><symbol viewBox="0 0 24 24" id="i-dictionary"><path d="M12 6C9 4 5 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-3-1-7-1-10 1v14M5 9h4M5 13h4m6-4h4m-4 4h4"/></symbol><symbol viewBox="0 0 24 24" id="i-clockback"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 7m7-10v5l3 2"/></symbol><symbol viewBox="0 0 24 24" id="i-flag"><path d="M5 22V4q3-2 7 0t8 0v10q-4 2-8 0t-7 0"/></symbol><symbol viewBox="0 0 24 24" id="i-star"><path d="m12 2 3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1Z"/></symbol><symbol viewBox="0 0 24 24" id="i-target"><path d="M22 12a10 10 0 1 1-10-10M18 12a6 6 0 1 1-6-6M12 12 22 2M17 4v3h3"/></symbol><symbol viewBox="0 0 24 24" id="i-bulb"><path d="M9 18c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM10 22h4"/></symbol><symbol viewBox="0 0 24 24" id="i-forward"><path d="M18 18V6M5 5l9 7-9 7z"/></symbol></svg>
+<a class="skip" href="#principal">Saltar al contenido</a>
+<header class="header">
+  <div class="container navbar">
+    <a class="brand" href="../index.html" aria-label="Atlas TCP/IP, inicio"><img src="../assets/img/atlas.svg" width="36" height="36" alt="">Atlas TCP/IP</a>
+    <nav class="navlinks" aria-label="Navegación principal"><a href="../index.html">Inicio</a><a href="../temario.html">Temario</a><a href="../simuladores.html">Simuladores</a><details class="study-menu is-active"><summary>Estudiar <svg class="icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></summary><div class="box"><a href="../examenes.html"><svg class="icon" width="17" height="17" aria-hidden="true" focusable="false"><use href="#i-exam"/></svg>Exámenes</a><a href="../subnetting.html"><svg class="icon" width="17" height="17" aria-hidden="true" focusable="false"><use href="#i-net"/></svg>Subnetting y VLSM</a><a href="../glosario.html"><svg class="icon" width="17" height="17" aria-hidden="true" focusable="false"><use href="#i-dictionary"/></svg>Glosario</a><a href="../repaso.html"><svg class="icon" width="17" height="17" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>Repaso espaciado</a><a href="../examenes.html#errores"><svg class="icon" width="17" height="17" aria-hidden="true" focusable="false"><use href="#i-flag"/></svg>Banco de errores</a><a href="../practicas.html"><svg class="icon" width="17" height="17" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Prácticas por parte</a><a href="../tarjetas.html"><svg class="icon" width="17" height="17" aria-hidden="true" focusable="false"><use href="#i-cards"/></svg>Tarjetas</a><a href="../calculadora.html"><svg class="icon" width="17" height="17" aria-hidden="true" focusable="false"><use href="#i-calc"/></svg>Calculadora IPv4</a></div></details><a href="../guardados.html">Guardados</a></nav>
+    <div class="tools">
+      <button class="search-open" aria-label="Buscar en la guía" aria-haspopup="dialog"><svg class="icon" width="19" height="19" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><span>Buscar en la guía</span><kbd>Ctrl K</kbd></button>
+      <button class="ico theme" aria-label="Activar modo oscuro" title="Activar modo oscuro"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg></button>
+    </div>
+  </div>
+  <progress id="position" max="100" value="0" aria-label="Posición en la lectura"></progress>
+</header>
+<main id="principal" class="container reader" tabindex="-1">
+<nav class="crumbs" aria-label="Ruta de navegación"><a href="../index.html">Inicio</a><svg class="icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-right"/></svg><a href="../temario.html#parte-4">Parte 4 · Capa de aplicación</a><svg class="icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-right"/></svg><span>Repaso 4</span></nav><div class="reader-grid"><aside class="side">
+    <div class="side-inner">
+    <details open class="toc"><summary><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-list"/></svg>En esta lectura <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></summary><nav aria-label="Secciones"><a href="#inicio">Inicio de la lectura</a><a href="#servicios-y-puertos">Servicios y puertos</a><a href="#términos-que-conectan-los-capítulos">Términos que conectan los capítulos</a><a href="#caso-final-de-la-parte-4">Caso final de la parte 4</a><a href="#mis-notas">Mis notas</a></nav></details>
+    <details class="siblings"><summary><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-stack"/></svg>Parte 4 <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></summary><nav aria-label="Lecturas de esta parte"><a href="../lecturas/17-introduccion-a-la-capa-de-aplicacion.html"><span>17</span>Introducción a la capa de aplicación</a><a href="../lecturas/18-configuracion-de-hosts-con-dhcp.html"><span>18</span>Configuración de hosts con DHCP</a><a href="../lecturas/19-domain-name-system-dns.html"><span>19</span>Domain Name System (DNS)</a><a href="../lecturas/20-acceso-remoto-con-telnet-y-ssh.html"><span>20</span>Acceso remoto con TELNET y SSH</a><a href="../lecturas/21-transferencia-de-archivos-con-ftp-y-tftp.html"><span>21</span>Transferencia de archivos con FTP y TFTP</a><a href="../lecturas/22-world-wide-web-y-http.html"><span>22</span>World Wide Web y HTTP</a><a href="../lecturas/23-correo-electronico-con-smtp-pop-imap-y-mime.html"><span>23</span>Correo electrónico con SMTP, POP, IMAP y MIME</a><a href="../lecturas/24-gestion-de-redes-con-snmp.html"><span>24</span>Gestión de redes con SNMP</a><a href="../lecturas/25-multimedia.html"><span>25</span>Multimedia</a><a href="../lecturas/practica-4.html"><span><svg class="icon" width="15" height="15" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg></span>DHCP, DNS y HTTP en Packet Tracer</a><a href="../lecturas/repaso-4.html" aria-current="page"><span><svg class="icon" width="15" height="15" aria-hidden="true" focusable="false"><use href="#i-cards"/></svg></span>Glosario y caso de aplicaciones</a></nav></details>
+    </div></aside><div class="column"><article><div class="article-top" id="inicio"><span class="tag">Repaso 4</span><h1>Glosario y caso de aplicaciones</h1><div class="actions"><div class="meta"><span class="time"><svg class="icon" width="15" height="15" aria-hidden="true" focusable="false"><use href="#i-time"/></svg>4 min</span></div><div class="reader-tools"><button class="ico save big-save" data-save="r4" aria-label="Guardar repaso 4" aria-pressed="false" title="Guardar repaso 4"><svg class="icon" width="19" height="19" aria-hidden="true" focusable="false"><use href="#i-mark"/></svg><span>Guardar</span></button><button class="ico font-size" id="smaller" title="Reducir texto" aria-label="Reducir texto">A−</button><button class="ico font-size" id="larger" title="Aumentar texto" aria-label="Aumentar texto">A+</button></div></div></div><div class="prose"><h2 id="servicios-y-puertos">Servicios y puertos</h2>
+
+<p>Los siguientes valores identifican puertos de servicio habituales o convenciones del escenario. El puerto temporal del cliente puede variar. Lee el protocolo de transporte antes de interpretar el número.</p>
+
+<div class="tablewrap" tabindex="0" role="region" aria-label="Tabla de Servicio"><table>
+<thead>
+<tr>
+<th>Servicio</th>
+<th>Transporte y puerto habituales</th>
+<th>Pista para reconocerlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DHCPv4</td>
+<td>UDP 67 servidor y 68 cliente</td>
+<td>Asignación, renovación y opciones de configuración.</td>
+</tr>
+<tr>
+<td>DNS</td>
+<td>UDP o TCP 53</td>
+<td>Preguntas por nombres y respuestas con registros.</td>
+</tr>
+<tr>
+<td>TELNET</td>
+<td>TCP 23</td>
+<td>Terminal remota del modelo clásico.</td>
+</tr>
+<tr>
+<td>SSH</td>
+<td>TCP 22</td>
+<td>Sesión remota protegida y canales lógicos.</td>
+</tr>
+<tr>
+<td>FTP</td>
+<td>TCP 21 para control</td>
+<td>En modo activo clásico, el servidor puede iniciar datos desde TCP 20. En pasivo anuncia otro puerto.</td>
+</tr>
+<tr>
+<td>TFTP</td>
+<td>UDP 69 para la primera solicitud</td>
+<td>Los mensajes siguientes usan los TID de la transferencia.</td>
+</tr>
+<tr>
+<td>HTTP/1.1</td>
+<td>TCP 80</td>
+<td>Método, destino, campos y código de respuesta del ejemplo.</td>
+</tr>
+<tr>
+<td>HTTPS sobre TCP</td>
+<td>TCP 443</td>
+<td>HTTP protegido mediante TLS en el caso estudiado.</td>
+</tr>
+<tr>
+<td>SMTP</td>
+<td>TCP 25 entre servidores</td>
+<td>Entrega. La presentación de correo por clientes suele usar 587.</td>
+</tr>
+<tr>
+<td>POP3</td>
+<td>TCP 110 o 995 con TLS implícito</td>
+<td>Descargar mensajes de un buzón.</td>
+</tr>
+<tr>
+<td>IMAP</td>
+<td>TCP 143 o 993 con TLS implícito</td>
+<td>Consultar y sincronizar el buzón.</td>
+</tr>
+<tr>
+<td>SNMP</td>
+<td>UDP 161 y 162</td>
+<td>Consultas al agente y recepción de notificaciones, respectivamente.</td>
+</tr>
+<tr>
+<td>RTP y RTCP</td>
+<td>Se acuerdan para la sesión</td>
+<td>Contenido y estadísticas. El ejemplo clásico usa un par consecutivo.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="términos-que-conectan-los-capítulos">Términos que conectan los capítulos</h2>
+
+<div class="tablewrap" tabindex="0" role="region" aria-label="Tabla de Término"><table>
+<thead>
+<tr>
+<th>Término</th>
+<th>Qué significa en el recorrido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lease</td>
+<td>Tiempo durante el cual puede utilizarse una configuración concedida.</td>
+</tr>
+<tr>
+<td>Relay agent</td>
+<td>Comunica solicitudes de configuración con un servidor situado en otra red.</td>
+</tr>
+<tr>
+<td>Resolver</td>
+<td>Componente que obtiene respuestas DNS para sus clientes.</td>
+</tr>
+<tr>
+<td>Authoritative server</td>
+<td>Servidor con autoridad sobre una zona DNS.</td>
+</tr>
+<tr>
+<td>TTL de un registro DNS</td>
+<td>Tiempo de reutilización en caché, expresado en segundos.</td>
+</tr>
+<tr>
+<td>TTL de IPv4</td>
+<td>Campo que cada router reduce al reenviar.</td>
+</tr>
+<tr>
+<td>Persistent connection</td>
+<td>Una conexión puede atender varios intercambios de aplicación.</td>
+</tr>
+<tr>
+<td>Cookie</td>
+<td>Dato que el cliente puede devolver para que una aplicación reconozca un contexto.</td>
+</tr>
+<tr>
+<td>Cache hit</td>
+<td>Se encuentra una copia reutilizable del recurso.</td>
+</tr>
+<tr>
+<td>Mailbox</td>
+<td>Buzón donde se conserva correo entregado.</td>
+</tr>
+<tr>
+<td>OID</td>
+<td>Identificador jerárquico asignado a un objeto.</td>
+</tr>
+<tr>
+<td>Jitter</td>
+<td>Variación en los tiempos de tránsito que altera el ritmo de llegada.</td>
+</tr>
+<tr>
+<td>Playback buffer</td>
+<td>Margen temporal para reproducir de forma regular a pesar de llegadas variables.</td>
+</tr>
+<tr>
+<td>DSCP</td>
+<td>Seis bits que identifican la clase de tratamiento configurada en la red.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="caso-final-de-la-parte-4">Caso final de la parte 4</h2>
+
+<p>PC20 se conecta en la mañana. Obtiene <code>192.168.20.100/24</code>, gateway <code>192.168.20.1</code> y DNS <code>192.168.30.53</code>. El sitio <code>www.aula.test</code> apunta a <code>192.168.30.20</code>. Abre una web, entrega un trabajo por correo y luego participa en una videollamada.</p>
+
+<ol>
+<li>¿Qué protocolo pudo entregar los tres parámetros? ¿En qué mensaje termina la asignación satisfactoria inicial?</li>
+<li>Si la caché ARP está vacía, ¿por qué dirección pregunta la PC para poder consultar al DNS?</li>
+<li>El registro A llega a las 09 h 00 con TTL de 300 s. A las 09 h 04, ¿qué margen queda si el registro sigue almacenado?</li>
+<li>Si el HTML y tres imágenes se recuperan desde una conexión HTTP/1.1 persistente, sin caché, ¿cuántos GET y cuántos handshakes TCP hacen falta en el modelo secuencial?</li>
+<li>Durante la siguiente visita el servidor responde 304 a una petición condicional. ¿De dónde sale el cuerpo mostrado?</li>
+<li>¿Qué componente describe el tipo del PDF adjunto y qué protocolo lo transfiere entre servidores de correo?</li>
+<li>Si el destinatario quiere conservar sincronizadas sus carpetas en laptop y móvil, ¿qué protocolo de acceso conviene?</li>
+<li>Durante la llamada se reciben los paquetes RTP 700, 702 y 701. ¿Qué se sabe antes de revisar los tiempos de reproducción?</li>
+<li>Un informe muestra que un contador de entrada aumentó 7 500 000 bytes en 30 segundos. ¿Qué caudal medio representa?</li>
+<li>¿Por qué una descarga puede completar todos sus bytes y, a la vez, la llamada puede escucharse mal?</li>
+</ol>
+
+<details>
+<summary><strong>Comprobar las diez respuestas del caso final</strong></summary>
+<ol>
+<li>DHCPv4. Una asignación satisfactoria de DORA termina en DHCPACK.</li>
+<li>Por <code>192.168.20.1</code>. El servidor DNS pertenece a otra subred.</li>
+<li>Pasaron 240 s, quedan 60 s de vigencia en el supuesto del ejercicio.</li>
+<li>Cuatro GET y una apertura TCP, suponiendo el mismo origen.</li>
+<li>De la representación que el navegador o intermediario ya conservaba en caché.</li>
+<li>El campo MIME Content-Type identifica application/pdf. SMTP realiza el traslado entre servidores.</li>
+<li>IMAP permite sincronizar carpetas y estados mantenidos en el servidor.</li>
+<li>Hubo reordenamiento y los tres números aparecieron. Falta comprobar si el 701 llegó antes de su turno.</li>
+<li><code>7 500 000 × 8 / 30 = 2 000 000 bit/s</code>, equivalentes a 2 Mb/s.</li>
+<li>Una transferencia fiable puede esperar retransmisiones y completar el archivo. El audio interactivo tiene plazos y puede sufrir por variación, pérdida o colas largas aunque el promedio de caudal resulte suficiente.</li>
+</ol>
+</details>
+
+<p><strong>Última comprobación.</strong> Explica en voz alta por qué el destino Ethernet de la primera solicitud DNS, el servidor que contesta DNS y el servidor que entrega HTML representan tres funciones diferentes. Después intenta explicar qué cambiaría si PC20 y WEB estuvieran en el mismo segmento IP.</p>
+</div></article>
+    <section id="mis-notas" class="notes box"><label for="note"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-edit"/></svg> Mis notas</label><textarea rows="4" id="note" placeholder="Anota una duda o explica con tus palabras lo que aprendiste."></textarea><span>Se guardan en este navegador y aparecen en <a href="../guardados.html">Guardados</a>.</span></section><nav class="pagination" aria-label="Cambiar de lectura"><a href="../lecturas/practica-4.html" class="left"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-left"/></svg><span><small>Anterior</small>DHCP, DNS y HTTP en Packet Tracer</span></a><a href="../lecturas/26-direccionamiento-ipv6.html" class="next"><span><small>Siguiente</small>Direccionamiento IPv6</span><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></nav>
+    </div></div><a class="ico top" href="#principal" aria-label="Volver arriba" hidden><svg class="icon" width="21" height="21" aria-hidden="true" focusable="false"><use href="#i-up"/></svg></a>
+</main>
+<footer class="footer"><div class="container"><span>Atlas TCP/IP <b>·</b> Apuntes de estudio</span><a href="#principal">Volver arriba <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-up"/></svg></a></div></footer>
+<dialog class="searchbox" aria-label="Buscar en todo el material">
+  <form class="searchline" role="search"><svg class="icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><input id="query" type="search" placeholder="Buscar conceptos, protocolos o capítulos…" autocomplete="off" aria-label="Buscar en la guía" maxlength="120"><button type="button" class="ico" data-close aria-label="Cerrar búsqueda"><svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></form>
+  <div class="hits" id="hits"></div>
+</dialog>
+<dialog id="term-popup" aria-label="Glosario interactivo">
+    <button class="ico x-term" data-close aria-label="Cerrar definición"><svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button><div id="term-body"></div></dialog>
+<div id="feedback" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

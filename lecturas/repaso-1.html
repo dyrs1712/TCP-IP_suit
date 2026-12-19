@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d213d">
+  <title>Repaso 1 · Glosario y caso de fundamentos · Atlas TCP/IP</title>
+  <meta name="description" content="Guía de TCP/IP en español. Revisar términos en inglés y resolver un caso sin pistas">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/atlas.svg">
+  <link rel="preload" href="../assets/fonts/Inter_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/lectura.css">
+  
+  <link rel="stylesheet" href="../css/aprendizaje.css">
+  <script src="../js/tema.js"></script>
+  <script defer src="../js/catalogo.js"></script><script defer src="../js/base.js"></script><script defer src="../js/banco.js"></script><script defer src="../js/aprendizaje.js"></script><script defer src="../js/lector.js"></script>
+</head>
+<body data-root="../" data-page="practicas" data-key="r1">
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0"><symbol viewBox="0 0 24 24" id="i-book"><path d="M12 6C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2v15"/></symbol><symbol viewBox="0 0 24 24" id="i-stack"><path d="M12 2 1.5 7.5 12 13l10.5-5.5z M2 12l10 5.4L22 12M2 16.5 12 22l10-5.5"/></symbol><symbol viewBox="0 0 24 24" id="i-files"><path d="M9 3h7l4 4v11H9zM15 3v5h5M5 7v14h11"/></symbol><symbol viewBox="0 0 24 24" id="i-image"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM3 17l5-5 4 4 4-5 5 5 M10 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0Z"/></symbol><symbol viewBox="0 0 24 24" id="i-mark"><path d="M6 3h12c.6 0 1 .4 1 1v17l-7-4.7L5 21V4q0-1 1-1Z"/></symbol><symbol viewBox="0 0 24 24" id="i-search"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5"/></symbol><symbol viewBox="0 0 24 24" id="i-moon"><path d="M20.9 14.3A9.3 9.3 0 0 1 9.7 3.1 9.1 9.1 0 1 0 20.9 14.3Z"/></symbol><symbol viewBox="0 0 24 24" id="i-sun"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6 20 4"/></symbol><symbol viewBox="0 0 24 24" id="i-arrow"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol><symbol viewBox="0 0 24 24" id="i-left"><path d="M21 12H4m7-7-7 7 7 7"/></symbol><symbol viewBox="0 0 24 24" id="i-right"><path d="m9 5 7 7-7 7"/></symbol><symbol viewBox="0 0 24 24" id="i-back"><path d="m15 5-7 7 7 7"/></symbol><symbol viewBox="0 0 24 24" id="i-down"><path d="m5 9 7 7 7-7"/></symbol><symbol viewBox="0 0 24 24" id="i-up"><path d="M12 21V4M5 11l7-7 7 7"/></symbol><symbol viewBox="0 0 24 24" id="i-close"><path d="M5 5l14 14M5 19 19 5"/></symbol><symbol viewBox="0 0 24 24" id="i-time"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 6.5V12l3.5 2"/></symbol><symbol viewBox="0 0 24 24" id="i-net"><path d="M9 3h6v5H9zM12 8v5M2 16h6v5H2zM16 16h6v5h-6zM5 16v-3h14v3"/></symbol><symbol viewBox="0 0 24 24" id="i-globe"><path d="M22 12A10 10 0 1 1 2 12a10 10 0 0 1 20 0ZM2 12h20M12 2c5 5 5 15 0 20-5-5-5-15 0-20Z"/></symbol><symbol viewBox="0 0 24 24" id="i-transport"><path d="M3 7h17l-4-4M21 17H4l4 4"/></symbol><symbol viewBox="0 0 24 24" id="i-screen"><path d="M3 4h18v13H3zM8 21h8m-4-4v4M3 8h18"/></symbol><symbol viewBox="0 0 24 24" id="i-shield"><path d="M12 2c-2 2-5 3-9 3 0 8 1 13 9 17 8-4 9-9 9-17-4 0-7-1-9-3ZM8 12l3 3 5-6"/></symbol><symbol viewBox="0 0 24 24" id="i-check"><path d="m4 12 5 5L20 6"/></symbol><symbol viewBox="0 0 24 24" id="i-done"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM8 12l3 3 5-6"/></symbol><symbol viewBox="0 0 24 24" id="i-cap"><path d="M1 9l11-5 11 5-11 5zM5 11v6a12 12 0 0 0 14 0v-6M22 10v7"/></symbol><symbol viewBox="0 0 24 24" id="i-lab"><path d="M9 3h6m-5 0v7l-6 9q-1 2 1 2h14q2 0 1-2l-6-9V3M7 15h10"/></symbol><symbol viewBox="0 0 24 24" id="i-cards"><path d="M3 8h15v12H3zM6 5l13-2q1-.2 1 1l2 12M8 12h5m-5 4h3"/></symbol><symbol viewBox="0 0 24 24" id="i-calc"><path d="M6 2h12q2 0 2 2v16q0 2-2 2H6q-2 0-2-2V4q0-2 2-2ZM8 6h8v3H8zM8 13h.2m3.8 0h.2m3.8 0h.2M8 17h.2m3.8 0h.2m3.8 0h.2"/></symbol><symbol viewBox="0 0 24 24" id="i-table"><path d="M3 4h18v16H3zM3 9h18M3 14.5h18M10 9v11"/></symbol><symbol viewBox="0 0 24 24" id="i-list"><path d="M3 6h.5M8 6h13M3 12h.5M8 12h13M3 18h.5M8 18h13"/></symbol><symbol viewBox="0 0 24 24" id="i-zoom"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM10 7v6M7 10h6m-2 2 8 8"/></symbol><symbol viewBox="0 0 24 24" id="i-minus"><path d="M5 12h14"/></symbol><symbol viewBox="0 0 24 24" id="i-plus"><path d="M5 12h14M12 5v14"/></symbol><symbol viewBox="0 0 24 24" id="i-full"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol><symbol viewBox="0 0 24 24" id="i-copy"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></symbol><symbol viewBox="0 0 24 24" id="i-reset"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></symbol><symbol viewBox="0 0 24 24" id="i-download"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></symbol><symbol viewBox="0 0 24 24" id="i-flip"><path d="M5 10V5h14v5M5 14v5h14v-5M2 12h20m-3-3 3 3-3 3"/></symbol><symbol viewBox="0 0 24 24" id="i-shuffle"><path d="M3 6h3q2 0 4 3m3 6q2 3 4 3h4l-3-3m0 6 3-3M3 18h3q2 0 4-3l4-6q1-3 4-3h3l-3-3m0 6 3-3"/></symbol><symbol viewBox="0 0 24 24" id="i-edit"><path d="M16 4l4 4M4 20l5-1L21 7q1-1 0-2l-2-2q-1-1-2 0L5 15z"/></symbol><symbol viewBox="0 0 24 24" id="i-bookmark-open"><path d="M5 9V3h14v18l-7-5-7 5V9ZM9 9h6m-3-3v6"/></symbol><symbol viewBox="0 0 24 24" id="i-info"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5m0-9v.2"/></symbol><symbol viewBox="0 0 24 24" id="i-eye"><path d="M1 12q11-17 22 0-11 17-22 0ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></symbol><symbol viewBox="0 0 24 24" id="i-trash"><path d="M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3M10 10v7m4-7v7"/></symbol><symbol viewBox="0 0 24 24" id="i-hex"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></symbol><symbol viewBox="0 0 24 24" id="i-folder"><path d="M2 6V4h7l3 3h10v13H2zM2 10h20"/></symbol><symbol viewBox="0 0 24 24" id="i-route"><path d="M8 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM22 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM8 6h9a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h9"/></symbol><symbol viewBox="0 0 24 24" id="i-play"><path d="M6 4q0-1.9 1.8-.8l12 7.5q1.9 1.3 0 2.6l-12 7.5Q6 22 6 20Z"/></symbol><symbol viewBox="0 0 24 24" id="i-pause"><path d="M6 4h4v16H6zM15 4h4v16h-4z"/></symbol><symbol viewBox="0 0 24 24" id="i-scan"><path d="M3 9V4h5M16 4h5v5M3 15v5h5m8 0h5v-5M3 12h18M8 9h8m-8 6h8"/></symbol><symbol viewBox="0 0 24 24" id="i-exam"><path d="M9 5H5v17h14V5h-4M9 3h6v4H9Zm-1 11 3 3 5-6"/></symbol><symbol viewBox="0 0 24 24" id="i-calendar"><path d="M3 5h18v16H3zM7 2v6m10-6v6M3 10h18M8 15l3 3 5-5"/></symbol><symbol viewBox="0 0 24 24" id="i-dictionary"><path d="M12 6C9 4 5 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-3-1-7-1-10 1v14M5 9h4M5 13h4m6-4h4m-4 4h4"/></symbol><symbol viewBox="0 0 24 24" id="i-clockback"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 7m7-10v5l3 2"/></symbol><symbol viewBox="0 0 24 24" id="i-flag"><path d="M5 22V4q3-2 7 0t8 0v10q-4 2-8 0t-7 0"/></symbol><symbol viewBox="0 0 24 24" id="i-star"><path d="m12 2 3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1Z"/></symbol><symbol viewBox="0 0 24 24" id="i-target"><path d="M22 12a10 10 0 1 1-10-10M18 12a6 6 0 1 1-6-6M12 12 22 2M17 4v3h3"/></symbol><symbol viewBox="0 0 24 24" id="i-bulb"><path d="M9 18c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM10 22h4"/></symbol><symbol viewBox="0 0 24 24" id="i-forward"><path d="M18 18V6M5 5l9 7-9 7z"/></symbol></svg>
+<a class="skip" href="#principal">Saltar al contenido</a>
+<header class="header">
+  <div class="container navbar">
+    <a class="brand" href="../index.html" aria-label="Atlas TCP/IP, inicio"><img src="../assets/img/atlas.svg" width="36" height="36" alt="">Atlas TCP/IP</a>
+    <nav class="navlinks" aria-label="Navegación principal"><a href="../index.html">Inicio</a><a href="../temario.html">Temario</a><a href="../simuladores.html">Simuladores</a><details class="study-menu is-active"><summary>Estudiar <svg class="icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></summary><div class="box"><a href="../examenes.html"><svg class="icon" width="17" height="17" aria-hidden="true" focusable="false"><use href="#i-exam"/></svg>Exámenes</a><a href="../subnetting.html"><svg class="icon" width="17" height="17" aria-hidden="true" focusable="false"><use href="#i-net"/></svg>Subnetting y VLSM</a><a href="../glosario.html"><svg class="icon" width="17" height="17" aria-hidden="true" focusable="false"><use href="#i-dictionary"/></svg>Glosario</a><a href="../repaso.html"><svg class="icon" width="17" height="17" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>Repaso espaciado</a><a href="../examenes.html#errores"><svg class="icon" width="17" height="17" aria-hidden="true" focusable="false"><use href="#i-flag"/></svg>Banco de errores</a><a href="../practicas.html"><svg class="icon" width="17" height="17" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Prácticas por parte</a><a href="../tarjetas.html"><svg class="icon" width="17" height="17" aria-hidden="true" focusable="false"><use href="#i-cards"/></svg>Tarjetas</a><a href="../calculadora.html"><svg class="icon" width="17" height="17" aria-hidden="true" focusable="false"><use href="#i-calc"/></svg>Calculadora IPv4</a></div></details><a href="../guardados.html">Guardados</a></nav>
+    <div class="tools">
+      <button class="search-open" aria-label="Buscar en la guía" aria-haspopup="dialog"><svg class="icon" width="19" height="19" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><span>Buscar en la guía</span><kbd>Ctrl K</kbd></button>
+      <button class="ico theme" aria-label="Activar modo oscuro" title="Activar modo oscuro"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg></button>
+    </div>
+  </div>
+  <progress id="position" max="100" value="0" aria-label="Posición en la lectura"></progress>
+</header>
+<main id="principal" class="container reader" tabindex="-1">
+<nav class="crumbs" aria-label="Ruta de navegación"><a href="../index.html">Inicio</a><svg class="icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-right"/></svg><a href="../temario.html#parte-1">Parte 1 · Fundamentos de redes</a><svg class="icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-right"/></svg><span>Repaso 1</span></nav><div class="reader-grid"><aside class="side">
+    <div class="side-inner">
+    <details open class="toc"><summary><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-list"/></svg>En esta lectura <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></summary><nav aria-label="Secciones"><a href="#inicio">Inicio de la lectura</a><a href="#cómo-leer-una-captura-en-inglés">Cómo leer una captura en inglés</a><a href="#caso-final-sin-pistas">Caso final sin pistas</a><a href="#mis-apuntes">Mis apuntes</a><a href="#mis-notas">Mis notas</a></nav></details>
+    <details class="siblings"><summary><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-stack"/></svg>Parte 1 <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></summary><nav aria-label="Lecturas de esta parte"><a href="../lecturas/01-introduccion-a-internet.html"><span>01</span>Introducción a Internet</a><a href="../lecturas/02-el-modelo-osi-y-tcp-ip.html"><span>02</span>El modelo OSI y TCP/IP</a><a href="../lecturas/03-tecnologias-de-red.html"><span>03</span>Tecnologías de red</a><a href="../lecturas/practica-1.html"><span><svg class="icon" width="15" height="15" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg></span>El primer ping entre dos redes</a><a href="../lecturas/repaso-1.html" aria-current="page"><span><svg class="icon" width="15" height="15" aria-hidden="true" focusable="false"><use href="#i-cards"/></svg></span>Glosario y caso de fundamentos</a></nav></details>
+    </div></aside><div class="column"><article><div class="article-top" id="inicio"><span class="tag">Repaso 1</span><h1>Glosario y caso de fundamentos</h1><div class="actions"><div class="meta"><span class="time"><svg class="icon" width="15" height="15" aria-hidden="true" focusable="false"><use href="#i-time"/></svg>5 min</span></div><div class="reader-tools"><button class="ico save big-save" data-save="r1" aria-label="Guardar repaso 1" aria-pressed="false" title="Guardar repaso 1"><svg class="icon" width="19" height="19" aria-hidden="true" focusable="false"><use href="#i-mark"/></svg><span>Guardar</span></button><button class="ico font-size" id="smaller" title="Reducir texto" aria-label="Reducir texto">A−</button><button class="ico font-size" id="larger" title="Aumentar texto" aria-label="Aumentar texto">A+</button></div></div></div><div class="edit-hint"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-edit"/></svg><span>Escribe en las celdas vacías. Tus respuestas se guardan en este navegador.</span></div><div class="prose"><h2 id="cómo-leer-una-captura-en-inglés">Cómo leer una captura en inglés</h2>
+
+<div class="tablewrap" tabindex="0" role="region" aria-label="Tabla de Término"><table>
+<thead>
+<tr>
+<th>Término</th>
+<th>Significado en español</th>
+<th>Qué debes mirar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Acknowledgment</em> (ACK)</td>
+<td>Confirmación de recepción.</td>
+<td>Qué capa confirma y qué unidad se recibió.</td>
+</tr>
+<tr>
+<td><em>Address resolution</em></td>
+<td>Resolución de direcciones.</td>
+<td>En ARP, qué IP vecina se está consultando.</td>
+</tr>
+<tr>
+<td><em>Aging</em></td>
+<td>Caducidad de entradas dinámicas.</td>
+<td>Cuánto tiempo hace que una asociación dejó de actualizarse.</td>
+</tr>
+<tr>
+<td><em>Backbone</em></td>
+<td>Red troncal.</td>
+<td>Qué redes agrega y qué tráfico transporta.</td>
+</tr>
+<tr>
+<td><em>Backoff</em></td>
+<td>Espera previa a un intento de transmisión.</td>
+<td>Cómo se reduce la probabilidad de que dos estaciones coincidan.</td>
+</tr>
+<tr>
+<td><em>Bandwidth</em></td>
+<td>Ancho de banda o capacidad según contexto.</td>
+<td>Hz para un intervalo de frecuencias y bit/s para una tasa de datos.</td>
+</tr>
+<tr>
+<td><em>Best effort</em></td>
+<td>Entrega sin garantía de éxito.</td>
+<td>Qué capa superior puede recuperarse si hay pérdida.</td>
+</tr>
+<tr>
+<td><em>Broadcast</em></td>
+<td>Difusión al dominio local.</td>
+<td>En Ethernet, los seis octetos de la MAC destino en <code>FF</code>.</td>
+</tr>
+<tr>
+<td><em>Buffer</em></td>
+<td>Memoria de espera.</td>
+<td>Si entran más datos de los que pueden salir de un puerto.</td>
+</tr>
+<tr>
+<td><em>Cell</em></td>
+<td>Celda de longitud fija.</td>
+<td>En ATM hay 48 B de carga y 5 B de cabecera.</td>
+</tr>
+<tr>
+<td><em>Datagram</em></td>
+<td>Unidad independiente de datos.</td>
+<td>Si se habla de un datagram IP o un user datagram UDP.</td>
+</tr>
+<tr>
+<td><em>Default gateway</em></td>
+<td>Puerta de enlace predeterminada.</td>
+<td>Qué vecino recibe el tráfico que sigue la ruta por defecto.</td>
+</tr>
+<tr>
+<td><em>Downstream / upstream</em></td>
+<td>Bajada y subida desde el punto de vista del abonado.</td>
+<td>La dirección en que se mide la tasa.</td>
+</tr>
+<tr>
+<td><em>Encapsulation</em></td>
+<td>Inclusión de una unidad dentro de otra.</td>
+<td>Qué añade la capa que la recibe.</td>
+</tr>
+<tr>
+<td><em>End-to-end</em></td>
+<td>De extremo a extremo.</td>
+<td>Los dos participantes finales de una comunicación.</td>
+</tr>
+<tr>
+<td><em>Flooding</em></td>
+<td>Replicación de un frame por varias salidas.</td>
+<td>La VLAN y los puertos que pueden reenviar, excluyendo el de entrada.</td>
+</tr>
+<tr>
+<td><em>Flow control</em></td>
+<td>Control de flujo.</td>
+<td>Cómo se adapta el emisor a la capacidad del receptor.</td>
+</tr>
+<tr>
+<td><em>Forwarding</em></td>
+<td>Reenvío de una unidad recibida.</td>
+<td>Qué información determina la salida en esa capa.</td>
+</tr>
+<tr>
+<td><em>Frame</em></td>
+<td>Trama de enlace.</td>
+<td>Direcciones locales, formato y FCS.</td>
+</tr>
+<tr>
+<td><em>Header / trailer</em></td>
+<td>Cabecera y campo o conjunto de campos finales.</td>
+<td>Qué información de control rodea a la carga útil.</td>
+</tr>
+<tr>
+<td><em>Hop / next hop</em></td>
+<td>Salto y siguiente salto.</td>
+<td>A quién toca entregar los datos en el tramo actual.</td>
+</tr>
+<tr>
+<td><em>Host</em></td>
+<td>Sistema final.</td>
+<td>Qué equipos originan o reciben la comunicación.</td>
+</tr>
+<tr>
+<td><em>Link</em></td>
+<td>Enlace.</td>
+<td>Qué equipos se alcanzan directamente en el medio o red local.</td>
+</tr>
+<tr>
+<td><em>MAC address table</em></td>
+<td>Tabla de direcciones del switch.</td>
+<td>MAC y VLAN asociadas a cada puerto.</td>
+</tr>
+<tr>
+<td><em>MTU</em></td>
+<td>Unidad máxima de transmisión.</td>
+<td>Cuánto puede ocupar la unidad que transporta el enlace.</td>
+</tr>
+<tr>
+<td><em>Multicast</em></td>
+<td>Envío a un grupo.</td>
+<td>Si el destinatario pertenece al grupo correspondiente.</td>
+</tr>
+<tr>
+<td><em>Overhead</em></td>
+<td>Información adicional necesaria para transmitir.</td>
+<td>Qué parte del total corresponde a los campos de control.</td>
+</tr>
+<tr>
+<td><em>Packet</em></td>
+<td>Paquete.</td>
+<td>En una conversación sobre routing, suele aludir al paquete IP.</td>
+</tr>
+<tr>
+<td><em>Padding</em></td>
+<td>Relleno.</td>
+<td>Cuántos bytes hacen falta para el tamaño mínimo o la alineación.</td>
+</tr>
+<tr>
+<td><em>Payload</em></td>
+<td>Carga útil para la capa examinada.</td>
+<td>El payload de Ethernet puede incluir la cabecera de IP.</td>
+</tr>
+<tr>
+<td><em>Peer</em></td>
+<td>Entidad equivalente del otro extremo.</td>
+<td>Qué dos participantes interpretan el mismo protocolo.</td>
+</tr>
+<tr>
+<td><em>Port</em></td>
+<td>Puerto físico o lógico según contexto.</td>
+<td><code>Gi0/1</code> identifica una interfaz. <code>TCP/80</code> identifica un puerto de transporte.</td>
+</tr>
+<tr>
+<td><em>Routing table</em></td>
+<td>Tabla de rutas.</td>
+<td>Qué prefijo coincide mejor con la IP destino.</td>
+</tr>
+<tr>
+<td><em>Segment</em></td>
+<td>Segmento.</td>
+<td>En TCP, la unidad que contiene cabecera y posibles bytes de datos.</td>
+</tr>
+<tr>
+<td><em>Throughput</em></td>
+<td>Tasa que se consigue efectivamente.</td>
+<td>Cuántos bits llegaron por unidad de tiempo bajo las condiciones medidas.</td>
+</tr>
+<tr>
+<td><em>Unicast</em></td>
+<td>Envío a un destinatario individual.</td>
+<td>Puede haber flooding si el switch aún no sabe dónde está el destinatario.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="caso-final-sin-pistas">Caso final sin pistas</h2>
+
+<p>Una laptop <strong>L</strong> está conectada por Wi-Fi a un <strong>AP</strong>. El AP actúa como bridge y se conecta al switch de la LAN. En esa LAN se encuentra un router <strong>R</strong> con una segunda interfaz Ethernet hacia un servidor <strong>S</strong>. L abre una aplicación web de S. El nombre ya se resolvió y las cachés ARP están vacías. No hay NAT.</p>
+
+<div class="tablewrap" tabindex="0" role="region" aria-label="Tabla de Interfaz"><table>
+<thead>
+<tr>
+<th>Interfaz</th>
+<th>Dirección IPv4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L</td>
+<td><code>10.10.5.23/24</code></td>
+</tr>
+<tr>
+<td>R, lado de L</td>
+<td><code>10.10.5.1/24</code></td>
+</tr>
+<tr>
+<td>R, lado de S</td>
+<td><code>10.10.8.1/24</code></td>
+</tr>
+<tr>
+<td>S</td>
+<td><code>10.10.8.90/24</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ol>
+<li>¿Qué innovación histórica permite que redes con tecnologías diferentes intercambien datos usando una capa común?</li>
+<li>¿Por cuál IP hace ARP la laptop si usa <code>10.10.5.1</code> como gateway?</li>
+<li>Para un frame de datos unicast que sale de L hacia el AP, ¿qué representan Address 1, 2 y 3 en la radio?</li>
+<li>¿Qué MAC destino aparece en el frame Ethernet que el AP entrega al switch?</li>
+<li>¿Qué cambia cuando R reenvía el paquete y qué se conserva?</li>
+<li>Si la aplicación envía 200 B usando TCP e IPv4 sin opciones y un solo segmento, ¿cuántos bytes ocupa el frame Ethernet sin etiqueta, incluido el FCS?</li>
+<li>Si L recibe el ACK de Wi-Fi, ¿puede concluir que S ya procesó su petición web?</li>
+</ol>
+
+<details>
+<summary><strong>Mostrar la solución completa</strong></summary>
+<ol>
+<li>El <em>internetworking</em> mediante gateways y un protocolo común de red, IP. Los medios locales pueden ser distintos.</li>
+<li><code>10.10.5.1</code>. Al aplicar /24, <code>10.10.5.0</code> y <code>10.10.8.0</code> son redes diferentes.</li>
+<li>Al ir hacia el sistema de distribución, <code>To DS = 1</code> y <code>From DS = 0</code>. Address 1 es el AP receptor, Address 2 es L y Address 3 es la MAC de la interfaz de R que pertenece a la LAN de L. Se pregunta por los datos una vez resuelto ARP.</li>
+<li>La MAC de R del lado de L. El AP actúa como bridge y adapta el formato del enlace, manteniendo a L como origen de la comunicación L2 hacia R.</li>
+<li>R obtiene la MAC de S si hace falta. Utiliza su MAC de la red de S como origen y la de S como destino. Reduce el TTL y actualiza el checksum IPv4. Las IP <code>10.10.5.23 → 10.10.8.90</code> y los puertos TCP se mantienen bajo los supuestos del caso.</li>
+<li><code>200 + 20 TCP + 20 IPv4 + 14 Ethernet + 4 FCS = 258 B</code>.</li>
+<li>El ACK de Wi-Fi confirma el intercambio local. Para comprobar qué hizo el servicio web, revisa la respuesta de la aplicación y su resultado.</li>
+</ol>
+</details>
+
+<h2 id="mis-apuntes">Mis apuntes</h2>
+
+<ul>
+<li class="task"><label><input type="checkbox" data-task="0"><span>Puedo explicar la diferencia entre una red, una interconexión de redes e Internet.</span></label></li>
+<li class="task"><label><input type="checkbox" data-task="1"><span>Puedo nombrar las unidades de cada capa y calcular el tamaño de un frame.</span></label></li>
+<li class="task"><label><input type="checkbox" data-task="2"><span>Puedo anticipar las direcciones del primer frame antes de lanzar un ping.</span></label></li>
+<li class="task"><label><input type="checkbox" data-task="3"><span>Puedo explicar el mismo envío desde el punto de vista del host, del switch y del router.</span></label></li>
+</ul>
+
+<div class="tablewrap" tabindex="0" role="region" aria-label="Tabla de Concepto que quiero revisar"><table>
+<thead>
+<tr>
+<th>Concepto que quiero revisar</th>
+<th>Mi explicación en una frase</th>
+<th>Ejemplo que lo comprueba</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><textarea aria-label="Concepto que quiero revisar" data-answer="0" rows="2" placeholder="Escribe aquí…"></textarea></td>
+<td><textarea aria-label="Mi explicación en una frase" data-answer="1" rows="2" placeholder="Escribe aquí…"></textarea></td>
+<td><textarea aria-label="Ejemplo que lo comprueba" data-answer="2" rows="2" placeholder="Escribe aquí…"></textarea></td>
+</tr>
+<tr>
+<td><textarea aria-label="Concepto que quiero revisar" data-answer="3" rows="2" placeholder="Escribe aquí…"></textarea></td>
+<td><textarea aria-label="Mi explicación en una frase" data-answer="4" rows="2" placeholder="Escribe aquí…"></textarea></td>
+<td><textarea aria-label="Ejemplo que lo comprueba" data-answer="5" rows="2" placeholder="Escribe aquí…"></textarea></td>
+</tr>
+<tr>
+<td><textarea aria-label="Concepto que quiero revisar" data-answer="6" rows="2" placeholder="Escribe aquí…"></textarea></td>
+<td><textarea aria-label="Mi explicación en una frase" data-answer="7" rows="2" placeholder="Escribe aquí…"></textarea></td>
+<td><textarea aria-label="Ejemplo que lo comprueba" data-answer="8" rows="2" placeholder="Escribe aquí…"></textarea></td>
+</tr>
+</tbody>
+</table>
+</div></div></article>
+    <section id="mis-notas" class="notes box"><label for="note"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-edit"/></svg> Mis notas</label><textarea rows="4" id="note" placeholder="Anota una duda o explica con tus palabras lo que aprendiste."></textarea><span>Se guardan en este navegador y aparecen en <a href="../guardados.html">Guardados</a>.</span></section><nav class="pagination" aria-label="Cambiar de lectura"><a href="../lecturas/practica-1.html" class="left"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-left"/></svg><span><small>Anterior</small>El primer ping entre dos redes</span></a><a href="../lecturas/04-introduccion-a-la-capa-de-red.html" class="next"><span><small>Siguiente</small>Introducción a la capa de red</span><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></nav>
+    </div></div><a class="ico top" href="#principal" aria-label="Volver arriba" hidden><svg class="icon" width="21" height="21" aria-hidden="true" focusable="false"><use href="#i-up"/></svg></a>
+</main>
+<footer class="footer"><div class="container"><span>Atlas TCP/IP <b>·</b> Apuntes de estudio</span><a href="#principal">Volver arriba <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-up"/></svg></a></div></footer>
+<dialog class="searchbox" aria-label="Buscar en todo el material">
+  <form class="searchline" role="search"><svg class="icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><input id="query" type="search" placeholder="Buscar conceptos, protocolos o capítulos…" autocomplete="off" aria-label="Buscar en la guía" maxlength="120"><button type="button" class="ico" data-close aria-label="Cerrar búsqueda"><svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></form>
+  <div class="hits" id="hits"></div>
+</dialog>
+<dialog id="term-popup" aria-label="Glosario interactivo">
+    <button class="ico x-term" data-close aria-label="Cerrar definición"><svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button><div id="term-body"></div></dialog>
+<div id="feedback" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

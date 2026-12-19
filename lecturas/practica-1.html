@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d213d">
+  <title>Práctica 1 · El primer ping entre dos redes · Atlas TCP/IP</title>
+  <meta name="description" content="Guía de TCP/IP en español. Seguir el primer ping entre dos redes y explicar el de vuelta">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/atlas.svg">
+  <link rel="preload" href="../assets/fonts/Inter_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/lectura.css">
+  
+  <link rel="stylesheet" href="../css/aprendizaje.css">
+  <script src="../js/tema.js"></script>
+  <script defer src="../js/catalogo.js"></script><script defer src="../js/base.js"></script><script defer src="../js/banco.js"></script><script defer src="../js/aprendizaje.js"></script><script defer src="../js/lector.js"></script>
+</head>
+<body data-root="../" data-page="practicas" data-key="p1">
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0"><symbol viewBox="0 0 24 24" id="i-book"><path d="M12 6C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2v15"/></symbol><symbol viewBox="0 0 24 24" id="i-stack"><path d="M12 2 1.5 7.5 12 13l10.5-5.5z M2 12l10 5.4L22 12M2 16.5 12 22l10-5.5"/></symbol><symbol viewBox="0 0 24 24" id="i-files"><path d="M9 3h7l4 4v11H9zM15 3v5h5M5 7v14h11"/></symbol><symbol viewBox="0 0 24 24" id="i-image"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM3 17l5-5 4 4 4-5 5 5 M10 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0Z"/></symbol><symbol viewBox="0 0 24 24" id="i-mark"><path d="M6 3h12c.6 0 1 .4 1 1v17l-7-4.7L5 21V4q0-1 1-1Z"/></symbol><symbol viewBox="0 0 24 24" id="i-search"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5"/></symbol><symbol viewBox="0 0 24 24" id="i-moon"><path d="M20.9 14.3A9.3 9.3 0 0 1 9.7 3.1 9.1 9.1 0 1 0 20.9 14.3Z"/></symbol><symbol viewBox="0 0 24 24" id="i-sun"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6 20 4"/></symbol><symbol viewBox="0 0 24 24" id="i-arrow"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol><symbol viewBox="0 0 24 24" id="i-left"><path d="M21 12H4m7-7-7 7 7 7"/></symbol><symbol viewBox="0 0 24 24" id="i-right"><path d="m9 5 7 7-7 7"/></symbol><symbol viewBox="0 0 24 24" id="i-back"><path d="m15 5-7 7 7 7"/></symbol><symbol viewBox="0 0 24 24" id="i-down"><path d="m5 9 7 7 7-7"/></symbol><symbol viewBox="0 0 24 24" id="i-up"><path d="M12 21V4M5 11l7-7 7 7"/></symbol><symbol viewBox="0 0 24 24" id="i-close"><path d="M5 5l14 14M5 19 19 5"/></symbol><symbol viewBox="0 0 24 24" id="i-time"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 6.5V12l3.5 2"/></symbol><symbol viewBox="0 0 24 24" id="i-net"><path d="M9 3h6v5H9zM12 8v5M2 16h6v5H2zM16 16h6v5h-6zM5 16v-3h14v3"/></symbol><symbol viewBox="0 0 24 24" id="i-globe"><path d="M22 12A10 10 0 1 1 2 12a10 10 0 0 1 20 0ZM2 12h20M12 2c5 5 5 15 0 20-5-5-5-15 0-20Z"/></symbol><symbol viewBox="0 0 24 24" id="i-transport"><path d="M3 7h17l-4-4M21 17H4l4 4"/></symbol><symbol viewBox="0 0 24 24" id="i-screen"><path d="M3 4h18v13H3zM8 21h8m-4-4v4M3 8h18"/></symbol><symbol viewBox="0 0 24 24" id="i-shield"><path d="M12 2c-2 2-5 3-9 3 0 8 1 13 9 17 8-4 9-9 9-17-4 0-7-1-9-3ZM8 12l3 3 5-6"/></symbol><symbol viewBox="0 0 24 24" id="i-check"><path d="m4 12 5 5L20 6"/></symbol><symbol viewBox="0 0 24 24" id="i-done"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM8 12l3 3 5-6"/></symbol><symbol viewBox="0 0 24 24" id="i-cap"><path d="M1 9l11-5 11 5-11 5zM5 11v6a12 12 0 0 0 14 0v-6M22 10v7"/></symbol><symbol viewBox="0 0 24 24" id="i-lab"><path d="M9 3h6m-5 0v7l-6 9q-1 2 1 2h14q2 0 1-2l-6-9V3M7 15h10"/></symbol><symbol viewBox="0 0 24 24" id="i-cards"><path d="M3 8h15v12H3zM6 5l13-2q1-.2 1 1l2 12M8 12h5m-5 4h3"/></symbol><symbol viewBox="0 0 24 24" id="i-calc"><path d="M6 2h12q2 0 2 2v16q0 2-2 2H6q-2 0-2-2V4q0-2 2-2ZM8 6h8v3H8zM8 13h.2m3.8 0h.2m3.8 0h.2M8 17h.2m3.8 0h.2m3.8 0h.2"/></symbol><symbol viewBox="0 0 24 24" id="i-table"><path d="M3 4h18v16H3zM3 9h18M3 14.5h18M10 9v11"/></symbol><symbol viewBox="0 0 24 24" id="i-list"><path d="M3 6h.5M8 6h13M3 12h.5M8 12h13M3 18h.5M8 18h13"/></symbol><symbol viewBox="0 0 24 24" id="i-zoom"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM10 7v6M7 10h6m-2 2 8 8"/></symbol><symbol viewBox="0 0 24 24" id="i-minus"><path d="M5 12h14"/></symbol><symbol viewBox="0 0 24 24" id="i-plus"><path d="M5 12h14M12 5v14"/></symbol><symbol viewBox="0 0 24 24" id="i-full"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol><symbol viewBox="0 0 24 24" id="i-copy"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></symbol><symbol viewBox="0 0 24 24" id="i-reset"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></symbol><symbol viewBox="0 0 24 24" id="i-download"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></symbol><symbol viewBox="0 0 24 24" id="i-flip"><path d="M5 10V5h14v5M5 14v5h14v-5M2 12h20m-3-3 3 3-3 3"/></symbol><symbol viewBox="0 0 24 24" id="i-shuffle"><path d="M3 6h3q2 0 4 3m3 6q2 3 4 3h4l-3-3m0 6 3-3M3 18h3q2 0 4-3l4-6q1-3 4-3h3l-3-3m0 6 3-3"/></symbol><symbol viewBox="0 0 24 24" id="i-edit"><path d="M16 4l4 4M4 20l5-1L21 7q1-1 0-2l-2-2q-1-1-2 0L5 15z"/></symbol><symbol viewBox="0 0 24 24" id="i-bookmark-open"><path d="M5 9V3h14v18l-7-5-7 5V9ZM9 9h6m-3-3v6"/></symbol><symbol viewBox="0 0 24 24" id="i-info"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5m0-9v.2"/></symbol><symbol viewBox="0 0 24 24" id="i-eye"><path d="M1 12q11-17 22 0-11 17-22 0ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></symbol><symbol viewBox="0 0 24 24" id="i-trash"><path d="M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3M10 10v7m4-7v7"/></symbol><symbol viewBox="0 0 24 24" id="i-hex"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></symbol><symbol viewBox="0 0 24 24" id="i-folder"><path d="M2 6V4h7l3 3h10v13H2zM2 10h20"/></symbol><symbol viewBox="0 0 24 24" id="i-route"><path d="M8 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM22 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM8 6h9a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h9"/></symbol><symbol viewBox="0 0 24 24" id="i-play"><path d="M6 4q0-1.9 1.8-.8l12 7.5q1.9 1.3 0 2.6l-12 7.5Q6 22 6 20Z"/></symbol><symbol viewBox="0 0 24 24" id="i-pause"><path d="M6 4h4v16H6zM15 4h4v16h-4z"/></symbol><symbol viewBox="0 0 24 24" id="i-scan"><path d="M3 9V4h5M16 4h5v5M3 15v5h5m8 0h5v-5M3 12h18M8 9h8m-8 6h8"/></symbol><symbol viewBox="0 0 24 24" id="i-exam"><path d="M9 5H5v17h14V5h-4M9 3h6v4H9Zm-1 11 3 3 5-6"/></symbol><symbol viewBox="0 0 24 24" id="i-calendar"><path d="M3 5h18v16H3zM7 2v6m10-6v6M3 10h18M8 15l3 3 5-5"/></symbol><symbol viewBox="0 0 24 24" id="i-dictionary"><path d="M12 6C9 4 5 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-3-1-7-1-10 1v14M5 9h4M5 13h4m6-4h4m-4 4h4"/></symbol><symbol viewBox="0 0 24 24" id="i-clockback"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 7m7-10v5l3 2"/></symbol><symbol viewBox="0 0 24 24" id="i-flag"><path d="M5 22V4q3-2 7 0t8 0v10q-4 2-8 0t-7 0"/></symbol><symbol viewBox="0 0 24 24" id="i-star"><path d="m12 2 3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1Z"/></symbol><symbol viewBox="0 0 24 24" id="i-target"><path d="M22 12a10 10 0 1 1-10-10M18 12a6 6 0 1 1-6-6M12 12 22 2M17 4v3h3"/></symbol><symbol viewBox="0 0 24 24" id="i-bulb"><path d="M9 18c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM10 22h4"/></symbol><symbol viewBox="0 0 24 24" id="i-forward"><path d="M18 18V6M5 5l9 7-9 7z"/></symbol></svg>
+<a class="skip" href="#principal">Saltar al contenido</a>
+<header class="header">
+  <div class="container navbar">
+    <a class="brand" href="../index.html" aria-label="Atlas TCP/IP, inicio"><img src="../assets/img/atlas.svg" width="36" height="36" alt="">Atlas TCP/IP</a>
+    <nav class="navlinks" aria-label="Navegación principal"><a href="../index.html">Inicio</a><a href="../temario.html">Temario</a><a href="../simuladores.html">Simuladores</a><details class="study-menu is-active"><summary>Estudiar <svg class="icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></summary><div class="box"><a href="../examenes.html"><svg class="icon" width="17" height="17" aria-hidden="true" focusable="false"><use href="#i-exam"/></svg>Exámenes</a><a href="../subnetting.html"><svg class="icon" width="17" height="17" aria-hidden="true" focusable="false"><use href="#i-net"/></svg>Subnetting y VLSM</a><a href="../glosario.html"><svg class="icon" width="17" height="17" aria-hidden="true" focusable="false"><use href="#i-dictionary"/></svg>Glosario</a><a href="../repaso.html"><svg class="icon" width="17" height="17" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>Repaso espaciado</a><a href="../examenes.html#errores"><svg class="icon" width="17" height="17" aria-hidden="true" focusable="false"><use href="#i-flag"/></svg>Banco de errores</a><a href="../practicas.html"><svg class="icon" width="17" height="17" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Prácticas por parte</a><a href="../tarjetas.html"><svg class="icon" width="17" height="17" aria-hidden="true" focusable="false"><use href="#i-cards"/></svg>Tarjetas</a><a href="../calculadora.html"><svg class="icon" width="17" height="17" aria-hidden="true" focusable="false"><use href="#i-calc"/></svg>Calculadora IPv4</a></div></details><a href="../guardados.html">Guardados</a></nav>
+    <div class="tools">
+      <button class="search-open" aria-label="Buscar en la guía" aria-haspopup="dialog"><svg class="icon" width="19" height="19" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><span>Buscar en la guía</span><kbd>Ctrl K</kbd></button>
+      <button class="ico theme" aria-label="Activar modo oscuro" title="Activar modo oscuro"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg></button>
+    </div>
+  </div>
+  <progress id="position" max="100" value="0" aria-label="Posición en la lectura"></progress>
+</header>
+<main id="principal" class="container reader" tabindex="-1">
+<nav class="crumbs" aria-label="Ruta de navegación"><a href="../index.html">Inicio</a><svg class="icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-right"/></svg><a href="../temario.html#parte-1">Parte 1 · Fundamentos de redes</a><svg class="icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-right"/></svg><span>Práctica 1</span></nav><div class="reader-grid"><aside class="side">
+    <div class="side-inner">
+    <details open class="toc"><summary><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-list"/></svg>En esta lectura <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></summary><nav aria-label="Secciones"><a href="#inicio">Inicio de la lectura</a><a href="#1-arma-la-topología">1. Arma la topología</a><a href="#2-configura-las-direcciones">2. Configura las direcciones</a><a href="#3-predice-el-resultado-antes-de-enviar-datos">3. Predice el resultado antes de enviar datos</a><a href="#4-envío-dentro-de-la-lan">4. Envío dentro de la LAN</a><a href="#5-envío-hacia-la-otra-red">5. Envío hacia la otra red</a><a href="#6-verifica-las-tres-tablas">6. Verifica las tres tablas</a><a href="#mis-notas">Mis notas</a></nav></details>
+    <details class="siblings"><summary><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-stack"/></svg>Parte 1 <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></summary><nav aria-label="Lecturas de esta parte"><a href="../lecturas/01-introduccion-a-internet.html"><span>01</span>Introducción a Internet</a><a href="../lecturas/02-el-modelo-osi-y-tcp-ip.html"><span>02</span>El modelo OSI y TCP/IP</a><a href="../lecturas/03-tecnologias-de-red.html"><span>03</span>Tecnologías de red</a><a href="../lecturas/practica-1.html" aria-current="page"><span><svg class="icon" width="15" height="15" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg></span>El primer ping entre dos redes</a><a href="../lecturas/repaso-1.html"><span><svg class="icon" width="15" height="15" aria-hidden="true" focusable="false"><use href="#i-cards"/></svg></span>Glosario y caso de fundamentos</a></nav></details>
+    </div></aside><div class="column"><article><div class="article-top" id="inicio"><span class="tag">Práctica 1</span><h1>El primer ping entre dos redes</h1><div class="actions"><div class="meta"><span class="time"><svg class="icon" width="15" height="15" aria-hidden="true" focusable="false"><use href="#i-time"/></svg>6 min</span></div><div class="reader-tools"><button class="ico save big-save" data-save="p1" aria-label="Guardar práctica 1" aria-pressed="false" title="Guardar práctica 1"><svg class="icon" width="19" height="19" aria-hidden="true" focusable="false"><use href="#i-mark"/></svg><span>Guardar</span></button><button class="ico font-size" id="smaller" title="Reducir texto" aria-label="Reducir texto">A−</button><button class="ico font-size" id="larger" title="Aumentar texto" aria-label="Aumentar texto">A+</button></div></div></div><div class="edit-hint"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-edit"/></svg><span>Escribe en las celdas vacías. Tus respuestas se guardan en este navegador.</span></div><div class="sim-links"><span>Simular</span><a href="../arp.html?ruta=vecino"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-route"/></svg>Ping a PC-B<svg class="icon" width="15" height="15" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a><a href="../arp.html?ruta=servidor"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-route"/></svg>Ping al servidor<svg class="icon" width="15" height="15" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></div><div class="prose"><p class="lead"><strong>Objetivo.</strong> Predecir, antes de pulsar <em>Capture / Forward</em>, qué dirección buscará ARP, qué MAC llevará cada frame y qué hará el router al recibirlo. Es una práctica adicional para reproducir en Cisco Packet Tracer.</p>
+
+<h2 id="1-arma-la-topología">1. Arma la topología</h2>
+
+<p>Usa un router 1941 con dos interfaces GigabitEthernet, dos switches 2960, dos PC y un servidor. Puedes elegir la conexión automática o usar cable de cobre directo entre estos tipos de equipos.</p>
+
+<div class="tablewrap" tabindex="0" role="region" aria-label="Tabla de Extremo A"><table>
+<thead>
+<tr>
+<th>Extremo A</th>
+<th>Extremo B</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PC-A · FastEthernet0</td>
+<td>SW1 · Fa0/1</td>
+<td>Origen de las pruebas</td>
+</tr>
+<tr>
+<td>PC-B · FastEthernet0</td>
+<td>SW1 · Fa0/2</td>
+<td>Destino de la misma red</td>
+</tr>
+<tr>
+<td>SW1 · Gi0/1</td>
+<td>R1 · Gi0/0</td>
+<td>Salida de la LAN 20</td>
+</tr>
+<tr>
+<td>R1 · Gi0/1</td>
+<td>SW2 · Gi0/1</td>
+<td>Salida de la LAN 30</td>
+</tr>
+<tr>
+<td>SW2 · Fa0/1</td>
+<td>Servidor S · FastEthernet0</td>
+<td>Destino remoto</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Las LAN están separadas físicamente por R1.</strong> Los nombres LAN 20 y LAN 30 aluden al tercer octeto de las IP. Los dos switches pueden conservar sus puertos en la VLAN predeterminada porque no hay un enlace de capa 2 entre ellos. Aquí no hace falta configurar un <em>trunk</em>.</p>
+
+<h2 id="2-configura-las-direcciones">2. Configura las direcciones</h2>
+
+<p>En cada PC y en el servidor abre <em>Desktop → IP Configuration → Static</em>. Para todas las interfaces usa máscara <code>255.255.255.0</code>.</p>
+
+<div class="tablewrap" tabindex="0" role="region" aria-label="Tabla de Equipo"><table>
+<thead>
+<tr>
+<th>Equipo</th>
+<th>Dirección IPv4</th>
+<th>Default gateway</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PC-A</td>
+<td><code>192.168.20.10</code></td>
+<td><code>192.168.20.1</code></td>
+</tr>
+<tr>
+<td>PC-B</td>
+<td><code>192.168.20.11</code></td>
+<td><code>192.168.20.1</code></td>
+</tr>
+<tr>
+<td>Servidor S</td>
+<td><code>192.168.30.20</code></td>
+<td><code>192.168.30.1</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>En la CLI de R1, ejecuta el bloque siguiente. Si aparece el asistente inicial de configuración, contesta <code>no</code>. En un modelo distinto de router confirma los nombres con <code>show ip interface brief</code> y ajusta los identificadores.</p>
+
+<div class="codeblock"><div><span>Ejemplo</span><button class="copy"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg>Copiar</button></div><pre><code class="language-text">enable
+configure terminal
+hostname R1
+interface GigabitEthernet0/0
+ description LAN_20
+ ip address 192.168.20.1 255.255.255.0
+ no shutdown
+ exit
+interface GigabitEthernet0/1
+ description LAN_30
+ ip address 192.168.30.1 255.255.255.0
+ no shutdown
+ exit
+end
+show ip interface brief
+show ip route
+</code></pre>
+</div>
+<p><strong>Resultado esperado.</strong> Ambas interfaces deben quedar <code>up/up</code>. En la tabla de rutas busca las dos redes conectadas, identificadas por <code>C</code>. El router ya puede encaminar entre <code>192.168.20.0/24</code> y <code>192.168.30.0/24</code>. Las rutas estáticas adicionales son innecesarias para esta topología.</p>
+
+<h2 id="3-predice-el-resultado-antes-de-enviar-datos">3. Predice el resultado antes de enviar datos</h2>
+
+<p>Completa en el editor las casillas vacías. Puedes usar nombres abreviados para las MAC. Después compáralos con los valores de tu simulación.</p>
+
+<div class="tablewrap" tabindex="0" role="region" aria-label="Tabla de Tráfico"><table>
+<thead>
+<tr>
+<th>Tráfico</th>
+<th>Primera IPv4 que debe resolver A si su caché está vacía</th>
+<th>Primera MAC destino de los datos</th>
+<th>IP destino de los datos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A → B</td>
+<td><textarea aria-label="Primera IPv4 que debe resolver A si su caché está vacía A → B" data-answer="0" rows="2" placeholder="Escribe aquí…"></textarea></td>
+<td><textarea aria-label="Primera MAC destino de los datos A → B" data-answer="1" rows="2" placeholder="Escribe aquí…"></textarea></td>
+<td><textarea aria-label="IP destino de los datos A → B" data-answer="2" rows="2" placeholder="Escribe aquí…"></textarea></td>
+</tr>
+<tr>
+<td>A → S</td>
+<td><textarea aria-label="Primera IPv4 que debe resolver A si su caché está vacía A → S" data-answer="3" rows="2" placeholder="Escribe aquí…"></textarea></td>
+<td><textarea aria-label="Primera MAC destino de los datos A → S" data-answer="4" rows="2" placeholder="Escribe aquí…"></textarea></td>
+<td><textarea aria-label="IP destino de los datos A → S" data-answer="5" rows="2" placeholder="Escribe aquí…"></textarea></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Antes de hacer ping</strong>, entra en <em>Simulation</em>, abre <em>Edit Filters</em> y deja visibles ARP e ICMP. Espera a que los enlaces estén activos. Para observar la primera resolución, comienza con los equipos recién configurados y revisa <code>arp -a</code> en la PC. El filtro solo cambia los eventos visibles.</p>
+
+<h2 id="4-envío-dentro-de-la-lan">4. Envío dentro de la LAN</h2>
+
+<p>En <em>Desktop → Command Prompt</em> de PC-A, ejecuta los comandos. Avanza la simulación después de iniciar el ping y espera a que finalice antes de consultar de nuevo la caché.</p>
+
+<div class="codeblock"><div><span>Ejemplo</span><button class="copy"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg>Copiar</button></div><pre><code class="language-text">arp -a
+ping 192.168.20.11
+arp -a
+</code></pre>
+</div>
+<ol>
+<li>En <em>Capture / Forward</em>, selecciona el evento ARP que sale de A, si la asociación no estaba presente.</li>
+<li>En <em>Outbound PDU Details</em>, distingue la MAC externa <code>FF:FF:FF:FF:FF:FF</code> de la IP consultada en ARP.</li>
+<li>Observa a qué puertos envía SW1 la consulta. R1 puede verla por estar en la LAN, pero no tiene que reenviarla.</li>
+<li>Identifica el <em>ARP Reply</em> de B y el <em>ICMP Echo Request</em> de A. El frame que lleva ICMP debe dirigirse a la MAC individual de B.</li>
+</ol>
+
+<details>
+<summary><strong>Comprobar mi predicción para A → B</strong></summary>
+<p>A resuelve <code>192.168.20.11</code>. La MAC destino del frame de datos es la de B y la IP destino también corresponde a B. La comunicación directa sigue siendo posible aunque la salida hacia otras redes esté fuera de servicio.</p>
+</details>
+
+<h2 id="5-envío-hacia-la-otra-red">5. Envío hacia la otra red</h2>
+
+<p>Ahora inicia desde A el siguiente envío.</p>
+
+<div class="codeblock"><div><span>Ejemplo</span><button class="copy"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg>Copiar</button></div><pre><code class="language-text">ping 192.168.30.20
+</code></pre>
+</div>
+<p>Sigue los eventos hasta el servidor y después hasta que vuelva la respuesta. En R1 compara <em>Inbound PDU Details</em> con <em>Outbound PDU Details</em>. Si es necesario, repite el ping después de la primera resolución ARP.</p>
+
+<details>
+<summary><strong>Comprobar mi predicción para A → S y para la respuesta</strong></summary>
+<p>A consulta por <code>192.168.20.1</code>. Si R1 tampoco conoce a S, R1 hace una consulta ARP propia en la LAN 30. Los cuatro frames de datos del viaje de ida y vuelta, sin contar ARP, tienen estos extremos.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Tabla de Dirección del tráfico"><table>
+<thead>
+<tr>
+<th>Dirección del tráfico</th>
+<th>MAC origen → MAC destino</th>
+<th>IP origen → IP destino</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A → R1</td>
+<td>A → Gi0/0 de R1</td>
+<td><code>192.168.20.10 → 192.168.30.20</code></td>
+</tr>
+<tr>
+<td>R1 → S</td>
+<td>Gi0/1 de R1 → S</td>
+<td><code>192.168.20.10 → 192.168.30.20</code></td>
+</tr>
+<tr>
+<td>S → R1</td>
+<td>S → Gi0/1 de R1</td>
+<td><code>192.168.30.20 → 192.168.20.10</code></td>
+</tr>
+<tr>
+<td>R1 → A</td>
+<td>Gi0/0 de R1 → A</td>
+<td><code>192.168.30.20 → 192.168.20.10</code></td>
+</tr>
+</tbody>
+</table>
+</div><p>El TTL disminuye al atravesar R1. La respuesta <em>Echo Reply</em> es un paquete nuevo con su propio TTL inicial. El TTL que muestra el resultado del ping corresponde a la respuesta que llegó a A.</p>
+</details>
+
+<h2 id="6-verifica-las-tres-tablas">6. Verifica las tres tablas</h2>
+
+<div class="tablewrap" tabindex="0" role="region" aria-label="Tabla de Equipo"><table>
+<thead>
+<tr>
+<th>Equipo</th>
+<th>Comando</th>
+<th>Qué debes localizar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PC-A</td>
+<td><code>arp -a</code></td>
+<td>Las asociaciones de B y del gateway después de ambas pruebas.</td>
+</tr>
+<tr>
+<td>SW1, modo privilegiado</td>
+<td><code>show mac address-table dynamic</code></td>
+<td>Las MAC aprendidas de A, B y R1 en sus puertos.</td>
+</tr>
+<tr>
+<td>R1, modo privilegiado</td>
+<td><code>show ip arp</code></td>
+<td>Los vecinos conocidos, incluida la dirección de S tras el intercambio.</td>
+</tr>
+<tr>
+<td>R1, modo privilegiado</td>
+<td><code>show ip route</code></td>
+<td>Una ruta conectada para cada LAN.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Segunda prueba.</strong> Repite el ping a S mientras las asociaciones sigan vigentes. Pueden aparecer solo paquetes ICMP. Explica por qué la ausencia de nuevos eventos ARP es normal si la dirección del vecino ya está resuelta.</p>
+
+<h3 id="si-algo-falla">Si algo falla</h3>
+
+<div class="tablewrap" tabindex="0" role="region" aria-label="Tabla de Observación"><table>
+<thead>
+<tr>
+<th>Observación</th>
+<th>Qué comprobar</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A no alcanza ni siquiera a B.</td>
+<td>IP, máscara, enlaces y puertos del SW1.</td>
+<td>La entrega local debe funcionar sin R1.</td>
+</tr>
+<tr>
+<td>A alcanza a B y a R1, pero no a S.</td>
+<td>Interfaz Gi0/1, configuración de S y gateway de retorno de S.</td>
+<td>La respuesta también necesita una ruta.</td>
+</tr>
+<tr>
+<td>A intenta resolver la IP del servidor directamente en la LAN 20.</td>
+<td>Máscara y rutas de A.</td>
+<td>Una máscara <code>/16</code> haría parecer local a <code>192.168.30.20</code>.</td>
+</tr>
+<tr>
+<td>Solo falla la primera solicitud.</td>
+<td>Revisa los eventos de resolución ARP y repite la prueba.</td>
+<td>El primer envío puede demorarse o perderse mientras se resuelven vecinos.</td>
+</tr>
+<tr>
+<td>A llega a S por IP, pero un nombre no funciona.</td>
+<td>Configuración de DNS y existencia del registro.</td>
+<td>Esta práctica utiliza direcciones numéricas y no configura un servicio DNS.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="reto-de-diagnóstico">Reto de diagnóstico</h3>
+
+<p>En una copia de la simulación deja en blanco el <em>default gateway</em> del servidor y predice el resultado. Observa hasta dónde llega el <em>Echo Request</em>. Después restablece <code>192.168.30.1</code> en S y repite.</p>
+
+<details>
+<summary><strong>Ver por qué puede llegar la solicitud y faltar la respuesta</strong></summary>
+<p>R1 todavía tiene una ruta directamente conectada hacia S. Por tanto, la solicitud puede llegar. S necesita enviar la respuesta a <code>192.168.20.10</code>, que está fuera de su /24. Sin un gateway ni otra ruta aplicable, no puede hacerla volver. Un ping exitoso requiere que funcionen ambos sentidos.</p>
+</details>
+</div></article>
+    <section id="mis-notas" class="notes box"><label for="note"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-edit"/></svg> Mis notas</label><textarea rows="4" id="note" placeholder="Anota una duda o explica con tus palabras lo que aprendiste."></textarea><span>Se guardan en este navegador y aparecen en <a href="../guardados.html">Guardados</a>.</span></section><nav class="pagination" aria-label="Cambiar de lectura"><a href="../lecturas/03-tecnologias-de-red.html" class="left"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-left"/></svg><span><small>Anterior</small>Tecnologías de red</span></a><a href="../lecturas/repaso-1.html" class="next"><span><small>Siguiente</small>Glosario y caso de fundamentos</span><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></nav>
+    </div></div><a class="ico top" href="#principal" aria-label="Volver arriba" hidden><svg class="icon" width="21" height="21" aria-hidden="true" focusable="false"><use href="#i-up"/></svg></a>
+</main>
+<footer class="footer"><div class="container"><span>Atlas TCP/IP <b>·</b> Apuntes de estudio</span><a href="#principal">Volver arriba <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-up"/></svg></a></div></footer>
+<dialog class="searchbox" aria-label="Buscar en todo el material">
+  <form class="searchline" role="search"><svg class="icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><input id="query" type="search" placeholder="Buscar conceptos, protocolos o capítulos…" autocomplete="off" aria-label="Buscar en la guía" maxlength="120"><button type="button" class="ico" data-close aria-label="Cerrar búsqueda"><svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></form>
+  <div class="hits" id="hits"></div>
+</dialog>
+<dialog id="term-popup" aria-label="Glosario interactivo">
+    <button class="ico x-term" data-close aria-label="Cerrar definición"><svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button><div id="term-body"></div></dialog>
+<div id="feedback" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

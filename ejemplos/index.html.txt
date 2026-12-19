@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Laboratorio TCP/IP</title>
+</head>
+<body>
+  <main>
+    <h1>Servicios de la LAN 20</h1>
+    <p>El equipo ya tiene dirección y puerta de enlace.</p>
+    <ol>
+      <li>Resolver el nombre del servidor.</li>
+      <li>Abrir la conexión TCP.</li>
+      <li>Solicitar el documento HTTP.</li>
+    </ol>
+    <form action="/buscar" method="get">
+      <label for="tema">Tema de redes</label>
+      <input id="tema" name="tema" value="IPv6">
+      <button type="submit">Buscar</button>
+    </form>
+  </main>
+</body>
+</html>
