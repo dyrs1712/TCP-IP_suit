@@ -12,8 +12,8 @@ const firebaseConfig = {
 // capítulos, favoritos o tarjetas ajenos a esa edición. Cada cuenta tiene su propia colección.
 const AtlasDatos = (() => {
   const sets = new Set(["guardados","favoritos-glosario"]);
-  const maps = new Set(["fallos","agenda","actividad","practicas"]);
-  const validKey = /^(?:hecho:\d{2}|nota:[a-zA-Z0-9]+|(?:campo|tarea):[A-Za-z0-9]+:\d+|tema|tamano|ultima|examen|subred|vlsm|guardados|favoritos-glosario|resultados|agenda|fallos|perfil|actividad|practicas)$/;
+  const maps = new Set(["fallos","agenda","actividad","practicas","ccna"]);
+  const validKey = /^(?:hecho:\d{2}|nota:[a-zA-Z0-9]+|(?:campo|tarea):[A-Za-z0-9]+:\d+|tema|tamano|ultima|examen|subred|vlsm|guardados|favoritos-glosario|resultados|agenda|fallos|perfil|actividad|practicas|ccna)$/;
   const safe = k => typeof k==="string" && k.length<650 && !["constructor","prototype","__proto__"].includes(k);
   const pack = (key,part="") => encodeURIComponent(key+"|"+part).replace(/\./g,"%2E");
   const unpack = name => {
@@ -28,7 +28,7 @@ const AtlasDatos = (() => {
   function bucket(k,p){
     // Estos grupos ya están autorizados por las reglas de Atlas.
     if(k==="actividad")return "lectura-actividad"+p.slice(0,10).replaceAll("-","");
-    if(k==="practicas")return "redes";
+    if(k==="ccna"||k==="practicas")return "redes";
     if(k==="agenda"||k==="fallos"){
       let idx=0;
       for(const c of p)idx=(idx*31+c.charCodeAt(0))%16;

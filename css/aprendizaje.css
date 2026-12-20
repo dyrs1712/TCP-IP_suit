@@ -378,3 +378,24 @@ html.dark{--error-a:#ffabb4;--warning-a:#39232d}
 @media(max-width:419px){.atlas-account{padding:7px}.atlas-account span{display:none}#auth-modal{padding:24px}}
 @media(max-width:348px){.navbar .tools{gap:0}.navbar .brand{font-size:1.14rem}.navbar .ico,.navbar .atlas-account{min-width:34px}}
 @media print{.atlas-account,#auth-loading,#auth-modal{display:none}}
+
+/* Tarjetas y sesiones de repaso */
+#card-text,.session-card,.card-reason{display:grid;gap:15px;min-width:0;overflow-wrap:anywhere}
+#card-text .card-scenario,#learning .session-card .card-scenario{color:var(--secondary);font:400 1.065rem/1.58 Inter,sans-serif;margin:0}
+#card-text .card-prompt,#learning .session-card .card-prompt{margin:0;padding:0;color:var(--ink);font:700 clamp(1.22rem,2.5vw,1.54rem)/1.32 var(--display);letter-spacing:-.026em;text-wrap:pretty}
+.card-facts{display:grid;list-style:none;padding:1px 15px;margin:0;background:var(--soft2);border:1px solid var(--line);border-radius:12px}
+.card-facts li{padding:9px 0;line-height:1.5;font-size:.96rem;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.card-facts li+li{border-top:1px solid var(--line)}
+.card-reason{background:var(--tint2);padding:18px 21px;border-radius:12px;border-left:4px solid var(--highlight);gap:8px;text-align:left}
+.card-reason>span{display:flex;align-items:center;gap:6px;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:700}
+.card-reason strong{font-weight:700;font-size:1.055rem;line-height:1.46;color:var(--ink)}
+#card-answer .card-reason p,#learning #answer-a .card-reason p{margin:0;color:var(--secondary);font-size:1rem;line-height:1.58}
+@media(max-width:620px){
+ #card-text,.session-card{gap:12px}
+ #card-text .card-scenario,#learning .session-card .card-scenario{font-size:.98rem;line-height:1.52}
+ .card-facts{padding:0 11px}
+ .card-facts li{font-size:.91rem}
+ .card-reason{padding:14px}
+ .card-reason strong{font-size:1rem}
+ #card-answer .card-reason p,#learning #answer-a .card-reason p{font-size:.95rem}
+}

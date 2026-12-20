@@ -53,6 +53,8 @@ AtlasSession.run(()=>{
      const [d,k]=key.split("|");
      count(d,k);
      if(typeof v.ok==="boolean")score(v.tipo,v.ok);
+     if(Number.isInteger(v.ccTotal)&&v.ccTotal<=40&&Number.isInteger(v.ccHits))
+       for(let j=0;j<v.ccTotal;j++)score(v.tipo,j<v.ccHits);
    }
    for(const t of results){
      if(!registered.has("exam-"+t.start)){

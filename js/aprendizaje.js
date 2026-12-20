@@ -171,5 +171,16 @@ const Aprender = (() => {
     }
   }
   if(current && $(".prose") && terms.size) markTerms($(".prose"));
-  return {ic,esc,shuffle,day,date,agenda,errors,schedule,spacing,saveAgenda,add,due,planButton,questions,terms,showTerm,record,scopeOptions,matches,move};
+  // El mismo enunciado aparece en el mazo y en la agenda. La última línea es la pregunta.
+  function cardFront(text){
+    const lines=text.split("\n"),question=lines.pop(),context=lines.shift();
+    const facts=lines.length?'<ul class="card-facts">'+lines.map(line=>'<li>'+esc(line)+'</li>').join("")+"</ul>":"";
+    return (context?'<p class="card-scenario">'+esc(context)+'</p>':"")+facts+'<h2 class="card-prompt">'+esc(question)+'</h2>';
+  }
+  function cardBack(text){
+    const [answer,...why]=text.split("\n");
+    return '<div class="card-reason"><span>'+ic("bulb",16)+' Respuesta</span><strong>'+esc(answer)+'</strong>'+
+      (why.length?'<p>'+esc(why.join(" "))+'</p>':"")+'</div>';
+  }
+  return {cardFront,cardBack,ic,esc,shuffle,day,date,agenda,errors,schedule,spacing,saveAgenda,add,due,planButton,questions,terms,showTerm,record,scopeOptions,matches,move};
 })();

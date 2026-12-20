@@ -45,7 +45,8 @@ const Respaldo=(()=>{
      case "guardados":return array(v,id=>book.has(id));
      case "favoritos-glosario":return array(v,id=>Aprender.terms.has(id));
      case "perfil":return obj(v)&&str(v.nombre,42)&&int(v.meta,1,100);
-     case "actividad":return fields(v,(key,e)=>date(key.slice(0,10))&&key[10]==="|"&&obj(e)&&str(e.tipo,50)&&(e.ok===undefined||bool(e.ok)));
+     case "actividad":return fields(v,(key,e)=>date(key.slice(0,10))&&key[10]==="|"&&obj(e)&&str(e.tipo,50)&&(e.ok===undefined||bool(e.ok))&&(e.ccTotal===undefined||int(e.ccTotal,1,40)&&int(e.ccHits,0,e.ccTotal)));
+     case "ccna":return CCValidate(v);
      case "practicas":return fields(v,practice);
      case "agenda":return fields(v,(id,t)=>cardId(id)&&obj(t)&&int(t.stage,0,5)&&date(t.due));
      case "fallos":return fields(v,(id,t)=>taskId(id)&&obj(t)&&t.id===id&&int(t.last)&&bool(t.solved)&&int(t.misses,1)&&
@@ -76,7 +77,7 @@ const Respaldo=(()=>{
    return {"Capítulos":rows.filter(([k,x])=>k.startsWith("hecho:")&&x).length,
      "Notas":rows.filter(([k,x])=>k.startsWith("nota:")&&x.trim()).length,
      "Favoritos":len("guardados")+len("favoritos-glosario"),"Exámenes":len("resultados"),"Errores":len("fallos"),
-     "Agenda":len("agenda"),"Laboratorios":len("practicas"),"Respuestas":rows.filter(([k,x])=>/^(tarea|campo):/.test(k)&&x).length,
+     "Objetivos CCNA":Object.keys(data.ccna||{}).filter(k=>/^v[01]-u/.test(k)).length,"Agenda":len("agenda"),"Laboratorios":len("practicas"),"Respuestas":rows.filter(([k,x])=>/^(tarea|campo):/.test(k)&&x).length,
      "Días de actividad":new Set(Object.keys(data.actividad||{}).map(s=>s.slice(0,10))).size};
  }
  function merge(current,incoming){
@@ -88,10 +89,10 @@ const Respaldo=(()=>{
      if(["guardados","favoritos-glosario"].includes(k))data[k]=[...new Set([...a,...b])];
      else if(/^(hecho|tarea):/.test(k))data[k]=a||b;
      else if(k==="resultados")data[k]=[...new Map([...b,...a].map(t=>[t.start,t])).values()].sort((x,y)=>y.start-x.start);
-     else if(["agenda","fallos","actividad","practicas"].includes(k)){
+     else if(["agenda","fallos","actividad","practicas","ccna"].includes(k)){
        for(const [id,entry] of Object.entries(b)){
          const old=a[id];
-         if(!old||k==="fallos"&&entry.last>old.last||k==="practicas"&&entry.updated>old.updated||
+         if(!old||k==="fallos"&&entry.last>old.last||(k==="ccna"||k==="practicas")&&entry.updated>old.updated||
            k==="agenda"&&(entry.due<old.due||entry.due===old.due&&entry.stage>old.stage))a[id]=entry;
        }
      }else if(/^(nota|campo):/.test(k)){

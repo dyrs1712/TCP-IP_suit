@@ -1,7 +1,7 @@
 "use strict";
 // Solo recursos estáticos ya utilizados, dentro de esta subruta de GitHub Pages.
 // El progreso, la autenticación y las peticiones de Firestore quedan fuera de Cache Storage.
-const base=new URL(self.registration.scope),family="atlas-assets-"+base.pathname+"-",version=family+"v4.1",manual="atlas-lecturas-"+base.pathname;
+const base=new URL(self.registration.scope),family="atlas-assets-"+base.pathname+"-",version=family+"v6.0",manual="atlas-lecturas-"+base.pathname;
 function eligible(s){
  const u=new URL(s);
  if(u.origin==="https://www.gstatic.com")return /^\/firebasejs\/(13\.5\.1|11\.10\.0)\/firebase-(app|auth|firestore)\.js$/.test(u.pathname);
@@ -43,7 +43,12 @@ self.addEventListener("fetch",e=>{
  e.waitUntil(fetching.then(async r=>{
     if(!r.ok||r.redirected)return;
     const saved=await caches.open(manual);
-    if(await saved.match(dest))return;
+    if(await saved.match(dest)){
+      // Las lecturas guardadas se actualizan de forma explícita. El código compartido
+      // debe acompañar la versión en línea para evitar desajustes al volver sin red.
+      if(dest.startsWith(base.href)&&!dest.startsWith(base.href+"lecturas/"))await saved.put(dest,r);
+      return;
+    }
     await put(dest,r);
  }).catch(()=>{}));
 });

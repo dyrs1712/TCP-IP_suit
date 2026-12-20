@@ -14,13 +14,20 @@ function optionsForPart() {
 function show() {
   Aprender.planButton($("#plan-card"),"c:"+TARJETAS.indexOf(deck[index]));
   const [code,id,question,solution] = deck[index], doc = book.get(code);
-  $(".flash").classList.toggle("answer",flipped);
+  const panel=$("#card-answer");
   $("#source").textContent = doc.label + " · " + doc.title;
   $("#context").href = route(doc,id);
   $("#card-count").textContent = (index + 1) + " de " + deck.length;
-  $("#which").textContent = flipped ? "Respuesta" : "Pregunta";
-  $("#card-text").textContent = flipped ? solution : question;
-  $("#reveal span").textContent = flipped ? "Volver a la pregunta" : "Ver respuesta";
+  const face=$("#card-text");
+  const front=Aprender.cardFront(question);
+  if(face.dataset.index!==String(TARJETAS.indexOf(deck[index]))){
+    face.dataset.index=String(TARJETAS.indexOf(deck[index]));
+    face.innerHTML=front;
+  }
+  panel.hidden=!flipped;
+  panel.innerHTML=flipped?Aprender.cardBack(solution):"";
+  $("#reveal").setAttribute("aria-expanded",String(flipped));
+  $("#reveal span").textContent=flipped?"Ocultar respuesta":"Ver respuesta";
   $("#previous").disabled = index === 0;
   $("#next").disabled = index === deck.length-1;
 }
@@ -36,9 +43,19 @@ if (source && source.part === Number(part.value)) chapter.value = source.key;
 startDeck();
 part.addEventListener("change", () => {optionsForPart(); startDeck();});
 chapter.addEventListener("change",startDeck);
-$("#reveal").addEventListener("click",() => { flipped = !flipped; if(flipped)Actividad.evento("tarjeta-"+TARJETAS.indexOf(deck[index]),"repaso"); show(); });
-$("#next").addEventListener("click", () => {index++; flipped=false; show();});
-$("#previous").addEventListener("click", () => {index--; flipped=false; show();});
+$("#reveal").addEventListener("click",() => {
+  flipped=!flipped;
+  if(flipped)Actividad.evento("tarjeta-"+TARJETAS.indexOf(deck[index]),"repaso");
+  show();
+  if(flipped)$("#reveal").scrollIntoView({block:"nearest"});
+  else $(".flash").scrollIntoView({block:"nearest"});
+});
+function turn(step){
+  index+=step; flipped=false; show();
+  $(".flash").scrollIntoView({block:"nearest"});
+}
+$("#next").addEventListener("click", () => turn(1));
+$("#previous").addEventListener("click", () => turn(-1));
 $("#shuffle").addEventListener("click", () => {
   const old = deck[index];
   for (let i = deck.length-1; i > 0; i--) {

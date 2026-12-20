@@ -160,6 +160,9 @@ titles.push(...[
   {title:"ARP y recorrido de paquetes",href:"arp.html",desc:"Simula un ping en la misma LAN o entre dos redes. Observa los cambios en la ARP cache, la MAC table y el TTL."}
 ].map(d => makeEntry({...d,label:"Simulador",original:"simuladores animación"},"",d.title,d.desc,true)));
 titles.push(...[
+  ["Modo CCNA 200-301","ccna.html","Roadmap de Cisco, diagnóstico y objetivos por dominio."],
+  ["Laboratorios CCNA","ccna.html#labs","Switching, Routing, IOS, ACL, OSPF, EtherChannel, Packet Tracer, WLC y Ansible."],
+  ["Simulacro CCNA","ccna.html#examen","Examen en inglés, corrección y repaso adaptativo."],
   ["Plan diario","plan.html","Dos lecciones diarias, capítulos pendientes y calendario de estudio."],
   ["Mapa de dependencias","mapa.html","Conocimientos previos, rutas y temas relacionados."],
   ["Descargas","descargas.html","Estudiar sin conexión, guardar capítulos offline por partes y liberar espacio."],

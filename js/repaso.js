@@ -13,7 +13,7 @@ AtlasSession.run(()=>{
       const card=cards[Number(key)];
       if(!card)return;
       const doc=book.get(card.code);
-      return {name:"Tarjeta · "+doc.label,q:card.q,a:card.a,url:route(doc,card.anchor),link:"Ver lectura"};
+      return {card:true,name:"Tarjeta · "+doc.label,q:card.q,a:card.a,url:route(doc,card.anchor),link:"Ver lectura"};
     }
     if(id.startsWith("t:")){
       const t=terms.get(key);
@@ -111,9 +111,9 @@ AtlasSession.run(()=>{
     host.innerHTML=`<section class="box pane-a session-a stack-a">
       <div><div class="row-a between-a"><span class="tag">${esc(info.name)}</span><small>${total-queue.length+1} de ${total}</small></div>
       <progress class="meter-a" value="${total-queue.length}" max="${total}"></progress></div>
-      <h2>${esc(info.q)}</h2>
+      ${info.card?'<div class="session-card">'+Aprender.cardFront(info.q)+'</div>':'<h2>'+esc(info.q)+'</h2>'}
       <button class="btn primary" id="reveal-a">${ic("eye",19)} Ver respuesta</button>
-      <div id="answer-a" class="stack-a" hidden><div class="note-a"><p>${esc(info.a)}</p></div>
+      <div id="answer-a" class="stack-a" hidden>${info.card?Aprender.cardBack(info.a):'<div class="note-a"><p>'+esc(info.a)+'</p></div>'}
         <div class="row-a"><button class="btn ghost" id="repeat">${ic("reset",17)} Otra vez hoy</button>
         <button class="btn primary" id="remember">${ic("done",17)} Lo recordé · ${n===1?"mañana":n+" días"}</button></div>
         <a class="link" href="${info.url}">${info.link} ${ic("arrow",16)}</a>

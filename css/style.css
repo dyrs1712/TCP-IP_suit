@@ -200,14 +200,16 @@ main:has(.deck),main:has(.calculator){max-width:880px}
 .filters label,.calc-form label{font-size:.9rem;font-weight:600;display:block}
 .filters label{flex:1;min-width:0}
 .filters select{width:100%;margin-top:6px;font-weight:400;height:46px;text-overflow:ellipsis}
-.flash{padding:26px 34px 37px;text-align:center;margin:23px 0;display:flex;flex-direction:column;align-items:center}
+.flash{padding:24px 32px 28px;margin:22px 0;display:flex;flex-direction:column;align-items:center;gap:20px}
 .flash-head{color:var(--muted);font-size:.9rem;width:100%;text-align:left;align-items:baseline;line-height:1.5}
 #card-count{flex:none}
-.face{display:grid;align-content:center;min-height:248px;padding:38px 0;max-width:100%}
-.face .tag{margin-bottom:16px}
-.face p{font:700 1.55rem/1.44 var(--display);letter-spacing:-.025em;overflow-wrap:anywhere}
-.answer .face p{font:400 1.23rem/1.64 Inter,sans-serif;letter-spacing:-.015em}
-.flash.answer{background:var(--tint2)}
+.flash-head{border-bottom:1px solid var(--line);padding-bottom:15px}
+.flash-head #source{font-weight:600;color:var(--accent);overflow-wrap:anywhere}
+#card-count{font-variant-numeric:tabular-nums}
+#card-text,#card-answer{width:100%;min-width:0}
+#card-text{min-height:165px;align-content:center}
+#reveal[aria-expanded="true"]{background:var(--paper);color:var(--accent);border:1px solid var(--line);box-shadow:none}
+#reveal[aria-expanded="true"]:hover{background:var(--tint2)}
 .calculator{padding:32px;max-width:860px}
 .calc-form input{flex:1;min-height:46px;padding-block:9px;font-family:ui-monospace,monospace}
 .calc-form label{margin-bottom:8px}
@@ -355,7 +357,7 @@ dialog::backdrop{background:#03112299;backdrop-filter:blur(4px)}
   .empty{padding:40px 21px}.empty h2{font-size:1.29rem}.empty p{font-size:.94rem}
   .lab{padding:17px}.lab h2{font-size:1.14rem;line-height:1.35}.lab .part-icon{display:none}
   .flash{padding:19px 19px 26px;margin:17px 0}
-  .flash-head{font-size:.803rem}.face p{font-size:1.25rem}.answer .face p{font-size:1.075rem}
+  .flash-head{font-size:.803rem;padding-bottom:12px}.flash{gap:15px}#card-text{min-height:0}
   .deck-bottom{gap:6px;flex-wrap:wrap}.deck-bottom .btn{font-size:.8rem;gap:5px;padding:9px 12px}
   #context{font-size:.8rem;gap:4px;order:4;width:100%;justify-content:center;padding:10px}
   .calc-form>div{align-items:stretch;flex-direction:column}
@@ -405,3 +407,14 @@ dialog::backdrop{background:#03112299;backdrop-filter:blur(4px)}
 @media(max-width:349px){
  .navlinks{overflow-x:auto;gap:10px;scrollbar-width:none}
 }
+
+/* Acceso al itinerario de certificación */
+.cc-banner{display:flex;gap:14px;align-items:center;margin:18px 0;padding:15px 19px;border-radius:14px;background:var(--paper);border:1px solid var(--line);color:var(--ink)}
+.cc-banner:hover{border-color:var(--highlight)}
+.cc-banner strong,.cc-banner small{display:block}
+.cc-banner small{color:var(--secondary);font-size:.85rem}
+.cc-banner b{margin-left:auto;color:var(--accent);font-size:1.35rem}
+.cc-symbol{height:41px;width:41px;display:grid;place-items:center;border-radius:12px;background:var(--tint);color:var(--accent);flex:none}
+.navlinks .study-menu .cc-entry{color:var(--accent);font-weight:700;background:var(--tint2)}
+@media(max-width:550px){.cc-banner{padding:12px;gap:10px}.cc-banner strong{font-size:.9rem}.cc-banner small{font-size:.77rem}.cc-banner .cc-symbol{height:33px;width:33px}}
+
