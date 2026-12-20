@@ -161,10 +161,12 @@ AtlasSession.run(()=>{
        <b>${percentage(t)}%</b><div><strong>${esc(t.name)}</strong><p>${when(t.start)} · ${resultCount(t)}/${t.list.length} aciertos · ${clock(t.elapsed)}</p></div>${ic("right")}</a>`).join("")||'<div class="box empty-a">Todavía no tienes exámenes terminados. <a href="#nuevo" class="link">Empezar uno</a></div>'}</div>`;
   }
   function errorList(resolved=false){
-    const data=Object.values(errors()).sort((a,b)=>b.last-a.last),n=pending().length;
+    const chapter=query.get("reforzar"), selected=chapter&&book.has(chapter);
+    const data=Object.values(errors()).filter(e=>!selected||(e.id.startsWith("q:")&&questions.get(e.id.slice(2))?.code===chapter)).sort((a,b)=>b.last-a.last);
+    const n=data.filter(e=>!e.solved).length;
     const rows=data.filter(e=>e.solved===resolved);
     const qs=rows.filter(x=>x.id.startsWith("q:")).map(x=>questions.get(x.id.slice(2)));
-    host.innerHTML=tabs("errores")+`<div class="row-a between-a bank-a"><div class="row-a">
+    host.innerHTML=tabs("errores")+(selected?`<div class="notice-l">${esc(book.get(chapter).title)} · Preguntas de examen <a class="link" href="examenes.html#errores">Ver todo el banco</a></div>`:"")+`<div class="row-a between-a bank-a"><div class="row-a">
       <button class="btn ghost" id="only-open" aria-pressed="${!resolved}">Pendientes · ${n}</button>
       <button class="btn ghost" id="only-done" aria-pressed="${resolved}">Resueltos · ${data.length-n}</button></div>
       ${qs.length?`<button id="retry" class="btn primary">${ic("reset",16)} Practicar preguntas (${qs.length})</button>`:""}</div>

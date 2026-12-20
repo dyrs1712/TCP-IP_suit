@@ -23,10 +23,13 @@ const Respaldo=(()=>{
  function practice(k,v){
    if(!obj(v)||!int(v.updated,1))return false;
    const name=k.slice(k.indexOf("-")+1);
+   if(k==="cabeceras")return Campos.valid(v);
+   if(k==="cidr")return ResumenCIDR.valid(v);
+   if(k.startsWith("ts-"))return Casos.valid(name,v);
    if(k.startsWith("pa-"))return Actividad.scenarios.includes(name)&&int(v.step,0,qs[name])&&fields(v.answers,(i,a)=>/^\d$/.test(i)&&+i<qs[name]&&int(a,0,2));
    return k.startsWith("net-")&&Actividad.labs.includes(name)&&RedLab.valid(v.net)&&Object.hasOwn(RedLab.devices,v.device)&&int(v.hints)&&int(v.attempts)&&bool(v.complete);
  }
- const taskId=k=>Aprender.questions.has(k.slice(2))&&k.startsWith("q:")||/^n:[\d./-]+$/.test(k)||Actividad.labPattern.test(k)||
+ const taskId=k=>k.startsWith("hdr:")?Campos.parseId(k)!==null:k.startsWith("cidr:")?ResumenCIDR.fromId(k)!==null:k.startsWith("ts:")?Object.hasOwn(Casos.missions,k.slice(3)):Aprender.questions.has(k.slice(2))&&k.startsWith("q:")||/^n:[\d./-]+$/.test(k)||Actividad.labPattern.test(k)||
    (Actividad.tracePattern.test(k)&&+k.split(":")[2]<qs[k.split(":")[1]]);
  const cardId=k=>taskId(k)||k.startsWith("t:")&&Aprender.terms.has(k.slice(2))||/^c:\d+$/.test(k)&&!!TARJETAS[+k.slice(2)];
  function valid(k,v){

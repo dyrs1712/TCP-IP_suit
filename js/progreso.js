@@ -5,6 +5,7 @@ AtlasSession.run(()=>{
  host.innerHTML=`<div class="lab-grid profile-layout"><div class="column-l">
     <section class="summary-l" id="summary"></section>
     <section class="box pad-l" id="calendar"></section>
+    <a class="study-call" href="refuerzo.html">${ic("target")}<b>Temas por reforzar</b><span>Elige qué practicar ahora</span>${ic("arrow",16)}</a>
     <section class="box pad-l" id="scores"></section>
    </div><aside class="column-l">
     <section class="box pad-l profile-l">

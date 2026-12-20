@@ -1,7 +1,7 @@
 "use strict";
 // Solo recursos estáticos ya utilizados, dentro de esta subruta de GitHub Pages.
 // El progreso, la autenticación y las peticiones de Firestore quedan fuera de Cache Storage.
-const base=new URL(self.registration.scope),family="atlas-assets-"+base.pathname+"-",version=family+"v25-3.1";
+const base=new URL(self.registration.scope),family="atlas-assets-"+base.pathname+"-",version=family+"v4.1",manual="atlas-lecturas-"+base.pathname;
 function eligible(s){
  const u=new URL(s);
  if(u.origin==="https://www.gstatic.com")return /^\/firebasejs\/(13\.5\.1|11\.10\.0)\/firebase-(app|auth|firestore)\.js$/.test(u.pathname);
@@ -22,22 +22,39 @@ async function put(url,response){
 }
 self.addEventListener("fetch",e=>{
  const req=e.request;
- if(req.method!=="GET"||!eligible(req.url))return;
+ // Una actualización explícita tiene que obtener la versión remota. La copia anterior
+ // se conserva si falla la red y la página de descargas se encarga de informar del error.
+ if(req.method!=="GET"||req.headers?.get("X-Atlas-Descarga")==="1"||!eligible(req.url))return;
+ const dest=clean(req.url),isShell=dest===base.href;
  const fetching=fetch(req);
- e.respondWith(fetching.then(r=>r.clone()).catch(async()=>{
+ async function fallback(){
+   const saved=await caches.open(manual);
+   const pinned=await saved.match(isShell?new URL("index.html",base).href:dest);
+   if(pinned)return pinned;
    const cache=await caches.open(version);
-   return await cache.match(clean(req.url))||Response.error();
- }));
- e.waitUntil(fetching.then(r=>put(req.url,r)).catch(()=>{}));
+   const visited=await cache.match(dest);
+   if(visited)return visited;
+   if(req.mode==="navigate"&&dest.includes("/lecturas/")){
+     return new Response('<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lectura sin descargar</title><link rel="stylesheet" href="../css/style.css"><main class="container"><h1>Falta descargar esta lectura</h1><p>Cuando vuelvas a tener conexión, guárdala desde Descargas.</p><a class="btn primary" href="../descargas.html">Ver lecturas disponibles</a></main></html>',{headers:{"Content-Type":"text/html; charset=utf-8"}});
+   }
+   return Response.error();
+ }
+ e.respondWith(fetching.then(r=>r.status>=500?fallback():r.clone()).catch(fallback));
+ e.waitUntil(fetching.then(async r=>{
+    if(!r.ok||r.redirected)return;
+    const saved=await caches.open(manual);
+    if(await saved.match(dest))return;
+    await put(dest,r);
+ }).catch(()=>{}));
 });
 // La primera visita puede preceder a la activación del worker.
 self.addEventListener("message",e=>{
  if(!Array.isArray(e.data?.resources))return;
  e.waitUntil((async()=>{
-   const cache=await caches.open(version);
+   const cache=await caches.open(version),saved=await caches.open(manual);
    for(const s of e.data.resources.slice(0,55)){
      try{
-       if(!eligible(s)||await cache.match(clean(s)))continue;
+       if(!eligible(s)||await cache.match(clean(s))||await saved.match(clean(s)))continue;
        await put(s,await fetch(clean(s),{cache:"force-cache",credentials:"omit"}));
      }catch{/* Los recursos inaccesibles se volverán a pedir al abrir la página. */}
    }

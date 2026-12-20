@@ -160,6 +160,13 @@ titles.push(...[
   {title:"ARP y recorrido de paquetes",href:"arp.html",desc:"Simula un ping en la misma LAN o entre dos redes. Observa los cambios en la ARP cache, la MAC table y el TTL."}
 ].map(d => makeEntry({...d,label:"Simulador",original:"simuladores animación"},"",d.title,d.desc,true)));
 titles.push(...[
+  ["Plan diario","plan.html","Dos lecciones diarias, capítulos pendientes y calendario de estudio."],
+  ["Mapa de dependencias","mapa.html","Conocimientos previos, rutas y temas relacionados."],
+  ["Descargas","descargas.html","Estudiar sin conexión, guardar capítulos offline por partes y liberar espacio."],
+  ["Repaso de cabeceras","cabeceras.html","Practicar headers de Ethernet, ARP, IPv4, ICMP, TCP, UDP y DNS por campos."],
+  ["Temas por reforzar","refuerzo.html","Dashboard de debilidades por tema, aciertos, errores y prácticas recomendadas."],
+  ["Sumarización CIDR","cidr.html","Resumen de rutas IPv4, prefijo común, supernetting y redes adicionales."],
+  ["Troubleshooting avanzado","diagnostico.html","Diagnóstico de fallas combinadas de VLAN, trunk, direccionamiento y gateway."],
   ["Packet Analyzer","packet-analyzer.html","Tramas Ethernet, VLAN, bytes y cabeceras de ARP, IPv4, ICMP, DNS, UDP y TCP."],
   ["Network Lab","network-lab.html","Prácticas Cisco con ping, VLAN, trunk, router-on-a-stick y diagnóstico."],
   ["Mi progreso","progreso.html","Perfil, cuenta, sincronización, racha, estadísticas, migración y respaldo JSON."],
